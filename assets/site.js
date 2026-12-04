@@ -75,40 +75,6 @@
     el.addEventListener('pointercancel', end);
   });
 
-  /* ---------------- hero demo ---------------- */
-  var big = $('#big-video'), play = $('#play-demo'), bubble = $('#say-bubble'), sayText = $('#say-text');
-  var lines = [
-    "hi! i'm your companion.",
-    'i live right here on your desktop.',
-    'right-click me to chat, talk or change my settings.',
-    'type to me, or just say it out loud.',
-    "whenever you need company, i'm here."
-  ];
-  var demoTimer = null;
-  function typeLine(el, text, done) {
-    var i = 0;
-    el.textContent = '';
-    (function step() {
-      el.textContent = text.slice(0, ++i);
-      if (i < text.length) demoTimer = setTimeout(step, reduce ? 0 : 34);
-      else if (done) demoTimer = setTimeout(done, 1700);
-    })();
-  }
-  function runDemo(idx) {
-    bubble.classList.add('on');
-    typeLine(sayText, lines[idx % lines.length], function () {
-      bubble.classList.remove('on');
-      demoTimer = setTimeout(function () { runDemo(idx + 1); }, 380);
-    });
-  }
-  if (play && big) {
-    play.addEventListener('click', function () {
-      big.classList.add('played');
-      clearTimeout(demoTimer);
-      runDemo(0);
-    });
-  }
-
   /* ---------------- feature rows ---------------- */
   var tones = {
     blue: { fill: 'url(#bub-blue)', stroke: '#221898' },
