@@ -22,6 +22,17 @@
   tick();
   setInterval(tick, 15000);
 
+  /* ---------------- hero background video ---------------- */
+  var bgv = $('.hero-bg-video');
+  if (bgv) {
+    bgv.muted = true;
+    if (reduce) { bgv.removeAttribute('autoplay'); bgv.pause(); }
+    else {
+      var p = bgv.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+  }
+
   /* ---------------- mobile menu ---------------- */
   var toggle = $('.menu-toggle'), nav = $('#mobile-nav');
   if (toggle && nav) {

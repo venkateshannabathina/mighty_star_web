@@ -118,6 +118,12 @@
   <!-- ======================= hero ======================= -->
   <section class="hero">
 
+    <!-- background video: a 1600x900 (16:9) clip shown whole, never cropped or stretched.
+         to use your own, replace assets/media/hero-bg.mp4 (and hero-bg-poster.jpg) with any 16:9 video. -->
+    <div class="hero-bg" aria-hidden="true">
+      <video class="hero-bg-video" src="assets/media/hero-bg.mp4" poster="assets/media/hero-bg-poster.jpg" width="1600" height="900" autoplay muted loop playsinline preload="auto"></video>
+    </div>
+
     <!-- big window. To show a real video instead of the illustration,
          add <video class="scene" src="assets/your-video.mp4" autoplay muted loop playsinline></video> inside .hellomov -->
     <div class="abs big-video" id="big-video" style="--d:0s">
