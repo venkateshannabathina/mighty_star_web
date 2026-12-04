@@ -1,4 +1,4 @@
-/* mighty star — landing page interactions */
+/* yapper — landing page interactions */
 (function () {
   'use strict';
 
@@ -173,7 +173,7 @@
   if (track) {
     for (var k = 0; k < 8; k++) {
       var s = document.createElement('span');
-      s.textContent = 'say hi to the crew';
+      s.textContent = 'just say it';
       track.appendChild(s);
     }
     var items = $$('span', track);
@@ -316,11 +316,13 @@
     s: ['.....', '.....', '.XXXX', 'X....', '.XXX.', '....X', 'XXXX.', '.....', '.....'],
     a: ['.....', '.....', '.XXX.', '....X', '.XXXX', 'X...X', '.XXXX', '.....', '.....'],
     r: ['....', '....', 'X.XX', 'XX..', 'X...', 'X...', 'X...', '....', '....'],
+    p: ['.....', '.....', 'XXXX.', 'X...X', 'X...X', 'X...X', 'XXXX.', 'X....', 'X....'],
+    e: ['.....', '.....', '.XXX.', 'X...X', 'XXXXX', 'X....', '.XXXX', '.....', '.....'],
     ' ': ['..', '..', '..', '..', '..', '..', '..', '..', '..']
   };
   var mark = $('#wordmark');
   if (mark) {
-    var word = 'mighty star', col = 0, cells = [];
+    var word = 'yapper', col = 0, cells = [];
     for (var c = 0; c < word.length; c++) {
       var g = glyphs[word[c]];
       for (var r = 0; r < g.length; r++) {
@@ -329,7 +331,7 @@
       col += g[0].length + 1;
     }
     col -= 1;
-    var cw = 1100 / col, rh = 21, fw = cw * 1.8;
+    var cw = 1100 / col, rh = cw * 21 / 20, fw = cw * 1.8;
     mark.setAttribute('viewBox', '0 0 1139 ' + (rh * 9 + fw * 56 / 72).toFixed(0));
     cells.sort(function (p, q2) { return p[1] - q2[1] || p[0] - q2[0]; });
     var seed = 7;

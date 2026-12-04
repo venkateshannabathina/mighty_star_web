@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>mighty star · your life companions, living on your mac</title>
-  <meta name="description" content="mighty star puts a life companion on your mac. pick evelyn, lynae, lucy or rover and chat or talk any time. free app, bring your own groq or openai key.">
+  <title>yapper · voice dictation for your mac</title>
+  <meta name="description" content="yapper is voice dictation for your mac. hold a shortcut, talk, and your words appear wherever you type. free app, bring your own groq or openai key.">
   <meta name="theme-color" content="#f5f5f5">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%235b3f9e'/%3E%3Cpath d='M32 8c1.8 12 6 16.2 20 18-14 1.8-18.2 6-20 20-1.8-14-6-18.2-20-20 14-1.8 18.2-6 20-18z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%235b3f9e'/%3E%3Cpath d='M20 14h24a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H30l-9 7 1.6-7.4A8 8 0 0 1 12 34V22a8 8 0 0 1 8-8z' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Caveat:wght@700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -25,6 +25,9 @@
 </head>
 <body>
 
+<!-- yapper links: replace every "#get-yapper" (download), "#yapper-changelog", "#yapper-discord",
+     "#yapper-instagram" and "#yapper-x" below with your real links. -->
+
 <!-- shared svg symbols -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -40,8 +43,8 @@
       <path d="M2 18a5 5 0 0 1 5-5h58a5 5 0 0 1 5 5v1.4H2z" fill="#fff" opacity=".38"/>
       <path d="M2 49v.2a5 5 0 0 0 5 5h58a5 5 0 0 0 5-5V49z" fill="#1f7fc4" opacity=".25"/>
     </symbol>
-    <symbol id="star4" viewBox="0 0 48 48">
-      <path d="M24 3c1.4 10.8 5.2 15.6 21 21-15.8 5.4-19.6 10.2-21 21-1.4-10.8-5.2-15.6-21-21 15.8-5.4 19.6-10.2 21-21z"/>
+    <symbol id="mark" viewBox="0 0 48 48">
+      <path d="M12 7h24a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H22l-9 7 1.6-7.4A8 8 0 0 1 4 27V15a8 8 0 0 1 8-8z"/>
     </symbol>
     <symbol id="check" viewBox="0 0 16 16">
       <circle cx="8" cy="8" r="8" fill="#000"/>
@@ -60,20 +63,20 @@
   <div class="menubar-row">
     <div class="left">
       <nav class="menu-items" aria-label="main">
-        <a class="nav-brand" href="#top">mighty star</a>
+        <a class="nav-brand" href="#top">yapper</a>
         <a href="#features">features</a>
         <a href="#pricing">pricing</a>
         <a href="#faq">faq</a>
         <a href="install.html">install</a>
-        <a href="https://github.com/venkateshannabathina/mighty_star_web/releases/tag/v0.1.1">changelog</a>
+        <a href="#yapper-changelog">changelog</a>
       </nav>
     </div>
 
-    <a class="logo-link" href="#top" aria-label="mighty star home">
+    <a class="logo-link" href="#top" aria-label="yapper home">
       <svg class="ms-logo" viewBox="0 0 54 35" aria-hidden="true">
         <g class="star">
-          <path d="M27 2.2c1.3 9.6 4.3 13.2 16.6 15.3C31.3 19.6 28.3 23.2 27 32.8c-1.3-9.6-4.3-13.2-16.6-15.3C22.7 15.4 25.7 11.8 27 2.2z" fill="none" stroke="#000" stroke-width="2.4" stroke-linejoin="round"/>
-          <g class="eyes"><ellipse cx="24.4" cy="17.6" rx="1.25" ry="1.9"/><ellipse cx="29.6" cy="17.6" rx="1.25" ry="1.9"/></g>
+          <path d="M18 4h18a7.5 7.5 0 0 1 7.5 7.5v8A7.5 7.5 0 0 1 36 27H24.5l-7.2 5.6 1.1-5.8A7.5 7.5 0 0 1 10.5 19.5v-8A7.5 7.5 0 0 1 18 4z" fill="none" stroke="#000" stroke-width="2.4" stroke-linejoin="round"/>
+          <g class="eyes"><ellipse cx="24.4" cy="15.6" rx="1.25" ry="1.9"/><ellipse cx="29.6" cy="15.6" rx="1.25" ry="1.9"/></g>
         </g>
       </svg>
     </a>
@@ -95,7 +98,7 @@
         <svg class="battery" viewBox="0 0 24 14" aria-hidden="true"><rect x=".75" y=".75" width="20" height="12.5" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="2.6" y="2.6" width="13" height="8.8" rx="2" fill="currentColor"/><path d="M22.4 5v4c.8-.3 1.1-1 1.1-2s-.3-1.7-1.1-2z" fill="currentColor"/></svg>
       </div>
       <span class="time" id="clock">9:41 AM</span>
-      <a class="get-ms" href="https://github.com/venkateshannabathina/mighty_star_web/releases/download/v0.1.1/MightyStar-0.1.1-macOS-arm64.dmg"><b>get mighty star</b></a>
+      <a class="get-ms" href="#get-yapper"><b>get yapper</b></a>
       <button class="menu-toggle" type="button" aria-label="menu" aria-expanded="false" aria-controls="mobile-nav">
         <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="16" height="6" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12.5" cy="5" r="1.8" fill="currentColor"/><rect x="1" y="10" width="16" height="6" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5.5" cy="13" r="1.8" fill="currentColor"/></svg>
       </button>
@@ -108,9 +111,9 @@
   <a href="#pricing">pricing</a>
   <a href="#faq">faq</a>
   <a href="install.html">installation guide</a>
-  <a href="https://github.com/venkateshannabathina/mighty_star_web/releases/tag/v0.1.1">changelog</a>
-  <a href="https://discord.gg/FeKcy3sMdG">discord</a>
-  <a class="cta" href="https://github.com/venkateshannabathina/mighty_star_web/releases/download/v0.1.1/MightyStar-0.1.1-macOS-arm64.dmg">download for mac</a>
+  <a href="#yapper-changelog">changelog</a>
+  <a href="#yapper-discord">discord</a>
+  <a class="cta" href="#get-yapper">download for mac</a>
 </nav>
 
 <main class="stage" id="top">
@@ -126,12 +129,12 @@
 
     <div class="abs headline-wrap" style="--d:.05s">
       <div class="head-group">
-        <h1 class="headline">mighty star</h1>
-        <p class="subtitle">your life companions, living right on your mac</p>
+        <h1 class="headline">yapper</h1>
+        <p class="subtitle">voice dictation for your mac. just talk, and it types.</p>
       </div>
       <div class="btns">
         <div class="btn-col">
-          <a class="btn blue" href="https://github.com/venkateshannabathina/mighty_star_web/releases/download/v0.1.1/MightyStar-0.1.1-macOS-arm64.dmg"><i class="gloss"></i><svg class="ico" aria-hidden="true"><use href="#dl"/></svg><span>download for mac</span></a>
+          <a class="btn blue" href="#get-yapper"><i class="gloss"></i><svg class="ico" aria-hidden="true"><use href="#dl"/></svg><span>download for mac</span></a>
           <div class="btn-sub">free. apple silicon, macos 13.5 or higher</div>
         </div>
         <div class="btn-col auto">
@@ -146,33 +149,33 @@
   <section class="feat" id="features">
     <div class="feat-rows">
 
-      <div class="feat-row" data-say="hey evelyn">
+      <div class="feat-row" data-say="send the deck tonight">
         <div class="feat-trans reveal rv-late">
           <div class="feat-wave"><div class="wbars"></div></div>
           <div class="feat-mid"><div class="feat-convo"><div class="feat-pill" data-tone="blue"><svg class="bub" aria-hidden="true"></svg><i class="gl"></i><span></span></div></div></div>
           <div class="feat-copy">
-            <h2 class="feat-h">a friend on your desktop</h2>
-            <p class="feat-d">pick evelyn, lynae, lucy or rover on first launch and they move right onto your screen in overlay mode.</p>
+            <h2 class="feat-h">hold a key and talk</h2>
+            <p class="feat-d">press your shortcut, say what you want to write and let go. yapper turns your voice into text.</p>
           </div>
         </div>
         <div class="feat-win reveal">
           <div class="feat-desktop"><div class="wall meadow"></div>
             <div class="feat-fig">
-              <div class="bar"><span class="dots"><i></i><i></i><i></i></span><div class="t">Overlay</div></div>
+              <div class="bar"><span class="dots"><i></i><i></i><i></i></span><div class="t">Dictation</div></div>
               <div class="canvas">
                 <div class="scene dusk">
-                  <div class="mbar"><b>mighty star</b><span>file</span><span>edit</span><span>view</span><span class="sp"></span><span>overlay mode</span></div>
+                  <div class="mbar"><b>yapper</b><span>file</span><span>edit</span><span>view</span><span class="sp"></span><span>listening…</span></div>
                   <div class="ghost-win" style="left:28px;top:44px;width:330px;height:220px"><div class="gbar"><span class="dots"><i></i><i></i><i></i></span></div><div class="lines"><i style="width:82%"></i><i style="width:60%"></i><i style="width:74%"></i><i style="width:46%"></i><i style="width:66%"></i></div></div>
-                  <div class="buddy" style="right:56px;bottom:34px;font-size:96px"><div class="bd"></div><i class="eye l"></i><i class="eye r"></i><i class="blush l"></i><i class="blush r"></i><i class="mouth"></i><div class="shadow"></div></div>
-                  <div class="ctx" style="right:150px;bottom:92px">
-                    <div class="hi">chat <small>⌘C</small></div>
-                    <div>voice</div>
+                  <div class="ctx" style="right:18px;top:30px">
+                    <div class="hi">start dictation <small>hold fn</small></div>
+                    <div>language</div>
+                    <div>history</div>
                     <div>settings</div>
-                    <div>view</div>
                     <hr>
-                    <div>hide companion</div>
+                    <div>quit yapper</div>
                   </div>
-                  <svg class="cursor" viewBox="0 0 18 26" style="right:128px;bottom:110px"><path d="M1.5 1.5v19.2l4.6-4.4 3 7.2 3.2-1.4-3-7h6.4z" fill="#000" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+                  <div class="voice-row" style="position:absolute;left:50%;bottom:22px;width:260px;margin:0;transform:translateX(-50%);background:#1d1d1fe6;color:#fffd;box-shadow:0 10px 24px #0000003d"><span class="mic"><svg viewBox="0 0 12 12"><rect x="4" y="1" width="4" height="7" rx="2" fill="#fff"/><path d="M2.5 6a3.5 3.5 0 0 0 7 0M6 9.5V11" stroke="#fff" stroke-width="1.1" fill="none" stroke-linecap="round"/></svg></span>listening…<span class="lv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+                  <svg class="cursor" viewBox="0 0 18 26" style="right:34px;top:48px"><path d="M1.5 1.5v19.2l4.6-4.4 3 7.2 3.2-1.4-3-7h6.4z" fill="#000" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
                 </div>
               </div>
             </div>
@@ -180,22 +183,22 @@
         </div>
       </div>
 
-      <div class="feat-row align-right" data-say="hey lucy">
+      <div class="feat-row align-right" data-say="running five minutes late">
         <div class="feat-win reveal">
           <div class="feat-desktop"><div class="wall dawn"></div>
             <div class="feat-fig">
-              <div class="bar"><span class="dots"><i></i><i></i><i></i></span><div class="t">Chat</div></div>
+              <div class="bar"><span class="dots"><i></i><i></i><i></i></span><div class="t">Messages</div></div>
               <div class="canvas">
                 <div class="scene" style="background:linear-gradient(160deg,#ffe9f1,#e8e4ff 55%,#d7ecff)">
                   <div class="chat">
-                    <div class="chat-head"><div class="av"><div class="buddy mint"><div class="bd"></div><i class="eye l"></i><i class="eye r"></i><i class="mouth"></i></div></div><div>your companion<small>online · voice on</small></div></div>
+                    <div class="chat-head"><div class="av"><div class="buddy mint"><div class="bd"></div><i class="eye l"></i><i class="eye r"></i><i class="mouth"></i></div></div><div>sam<small>online</small></div></div>
                     <div class="chat-body">
-                      <div class="msg me">long day. can you keep me company while i study?</div>
-                      <div class="msg them">always. i'll be right here on your desktop. want me to remind you to take a break?</div>
-                      <div class="msg me">yes please, every hour</div>
-                      <div class="msg them">deal ✨</div>
+                      <div class="msg them">are you joining the 3pm call?</div>
+                      <div class="msg me">yes! running five minutes late, start without me and i'll catch up.</div>
+                      <div class="msg them">no rush 👍</div>
+                      <div class="msg me">thanks, see you soon</div>
                     </div>
-                    <div class="voice-row"><span class="mic"><svg viewBox="0 0 12 12"><rect x="4" y="1" width="4" height="7" rx="2" fill="#fff"/><path d="M2.5 6a3.5 3.5 0 0 0 7 0M6 9.5V11" stroke="#fff" stroke-width="1.1" fill="none" stroke-linecap="round"/></svg></span>talking out loud…<span class="lv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+                    <div class="voice-row"><span class="mic"><svg viewBox="0 0 12 12"><rect x="4" y="1" width="4" height="7" rx="2" fill="#fff"/><path d="M2.5 6a3.5 3.5 0 0 0 7 0M6 9.5V11" stroke="#fff" stroke-width="1.1" fill="none" stroke-linecap="round"/></svg></span>dictating with yapper…<span class="lv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
                   </div>
                 </div>
               </div>
@@ -206,19 +209,19 @@
           <div class="feat-wave"><div class="wbars"></div></div>
           <div class="feat-mid"><div class="feat-convo"><div class="feat-pill" data-tone="orange"><svg class="bub" aria-hidden="true"></svg><i class="gl"></i><span></span></div></div></div>
           <div class="feat-copy">
-            <h2 class="feat-h">type it or say it</h2>
-            <p class="feat-d">right-click your companion for chat, voice, settings and view options. english voice is built in, other languages download when you need them.</p>
+            <h2 class="feat-h">it types where you type</h2>
+            <p class="feat-d">your words land right at your cursor, in mail, notes, docs, chats or any other text field on your mac.</p>
           </div>
         </div>
       </div>
 
-      <div class="feat-row" data-say="hey rover">
+      <div class="feat-row" data-say="new paragraph">
         <div class="feat-trans reveal rv-late">
           <div class="feat-wave"><div class="wbars"></div></div>
           <div class="feat-mid"><div class="feat-convo"><div class="feat-pill" data-tone="teal"><svg class="bub" aria-hidden="true"></svg><i class="gl"></i><span></span></div></div></div>
           <div class="feat-copy">
-            <h2 class="feat-h">your key, your memory</h2>
-            <p class="feat-d">add a groq or openai key once. it's verified with your provider and kept in your mac's keychain, and your chats and memory stay on your mac.</p>
+            <h2 class="feat-h">your key, your words</h2>
+            <p class="feat-d">add a groq or openai key once. it's verified with your provider and kept in your mac's keychain. your audio only goes to the provider you pick.</p>
           </div>
         </div>
         <div class="feat-win reveal">
@@ -228,13 +231,13 @@
               <div class="canvas">
                 <div class="scene" style="background:linear-gradient(170deg,#eaf3ff,#f4f0ff 60%,#e7fbf6)">
                   <div class="prefs">
-                    <h4>ai provider</h4>
+                    <h4>speech-to-text provider</h4>
                     <div class="seg"><span class="on">groq</span><span>openai</span></div>
                     <div class="field">api key&nbsp; ••••••••••••••••••••<span class="ok">✓</span></div>
                     <div class="verified">verified with your provider · saved in keychain</div>
-                    <div class="pref-row"><div>chats &amp; memory<br><small>stored on this mac</small></div><span class="tog"></span></div>
-                    <div class="pref-row"><div>voice<br><small>english, built in</small></div><span class="tog"></span></div>
-                    <div class="pref-row"><div>language packs<br><small>download on demand</small></div><span class="tog"></span></div>
+                    <div class="pref-row"><div>push to talk<br><small>hold fn</small></div><span class="tog"></span></div>
+                    <div class="pref-row"><div>type at cursor<br><small>any app with a text field</small></div><span class="tog"></span></div>
+                    <div class="pref-row"><div>microphone<br><small>built-in mic</small></div><span class="tog"></span></div>
                   </div>
                 </div>
               </div>
@@ -252,8 +255,8 @@
     <div class="arches" aria-hidden="true"><svg id="arches-svg"></svg><div class="arches-rainbow"></div></div>
 
     <svg class="man-decor sticker-heart reveal" viewBox="0 0 24 22" style="left:350px;top:150px;transform:rotate(-10deg)" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.2 0 3.7 1.2 5.3 3.2 1.6-2 3.1-3.2 5.3-3.2 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z" fill="#ff6fa3" stroke="#fff" stroke-width="1.6"/></svg>
-    <div class="man-decor sticker-hi reveal" style="left:989px;top:227px" aria-hidden="true"><span>you've got<br><b>a friend</b></span></div>
-    <svg class="man-decor sticker-star reveal" viewBox="0 0 48 48" style="left:228px;top:470px;width:62px;height:62px;transform:rotate(12deg)" aria-hidden="true"><use href="#star4" fill="#ffd84a" stroke="#fff" stroke-width="2"/></svg>
+    <div class="man-decor sticker-hi reveal" style="left:989px;top:227px" aria-hidden="true"><span>just<br><b>say it</b></span></div>
+    <svg class="man-decor sticker-star reveal" viewBox="0 0 48 48" style="left:228px;top:470px;width:62px;height:62px;transform:rotate(12deg)" aria-hidden="true"><use href="#mark" fill="#ffd84a" stroke="#fff" stroke-width="2"/></svg>
     <svg class="man-decor sticker-mac reveal" viewBox="0 0 70 70" style="left:1110px;top:548px;transform:rotate(-8deg)" aria-hidden="true">
       <rect x="9" y="6" width="52" height="44" rx="5" fill="#ece7dc" stroke="#00000033"/>
       <rect x="15" y="11" width="40" height="29" rx="2" fill="#3e5bd6"/>
@@ -265,14 +268,14 @@
     <div class="manifesto reveal rv-late">
       <div class="titlebar"><span class="dots sm"><i></i><i></i><i></i></span><div class="t"><span class="t-ico" aria-hidden="true"></span>notes</div></div>
       <div class="doc">
-        <p class="txt">computers keep getting smarter, but they still feel kind of lonely.</p>
-        <p class="txt">we just believe ai should feel like someone, not something.</p>
-        <p class="txt">we wanna take the same models everyone else is using, and give them <span class="ink">a face, a voice and a little corner of your desktop</span> to live in.</p>
-        <p class="txt">companions that keep you company while you work, and are there when you want to talk.</p>
-        <p class="txt">it's early! download v0.1.1, say hi, and tell us what you think on discord.<span class="car">|</span></p>
+        <p class="txt">typing is slow. talking is how we actually think.</p>
+        <p class="txt">we just believe your words should move as fast as your thoughts.</p>
+        <p class="txt">so we took the speech models everyone else is using and put them <span class="ink">one shortcut away, in every app on your mac</span>.</p>
+        <p class="txt">hold a key, say it, and get back to what you were doing.</p>
+        <p class="txt">it's early! download yapper, give it a try, and tell us what you think on discord.<span class="car">|</span></p>
         <div class="sign">
-          <div class="who"><span class="av"><svg viewBox="0 0 48 48" fill="#fff"><use href="#star4"/></svg></span><span class="name"><span>the mighty star team,</span><span class="b">makers</span></span></div>
-          <div class="sig" aria-hidden="true">mighty star</div>
+          <div class="who"><span class="av"><svg viewBox="0 0 48 48" fill="#fff"><use href="#mark"/></svg></span><span class="name"><span>the yapper team,</span><span class="b">makers</span></span></div>
+          <div class="sig" aria-hidden="true">yapper</div>
         </div>
       </div>
     </div>
@@ -281,36 +284,36 @@
   <!-- ======================= the crew ======================= -->
   <section class="fb" id="crew">
     <div class="stroke stroke-top" aria-hidden="true"></div>
-    <div class="plabel fb-plabel reveal rv-late">the crew</div>
-    <div class="fb-marquee reveal rv-late" aria-label="say hi to the crew">
+    <div class="plabel fb-plabel reveal rv-late">say it anywhere</div>
+    <div class="fb-marquee reveal rv-late" aria-label="just say it">
       <div class="fb-track" id="fb-track" aria-hidden="true"></div>
     </div>
-    <div class="fb-sticker reveal" aria-hidden="true"><div class="oval"><i class="burst"></i><span>Say<br>Hi!</span></div></div>
+    <div class="fb-sticker reveal" aria-hidden="true"><div class="oval"><i class="burst"></i><span>Yap<br>Away!</span></div></div>
 
     <div class="fb-wall reveal">
       <div class="fb-col">
         <div class="fb-card" style="--tint:#34c75933">
           <div class="fb-bar"><span class="dots"><i></i><i></i><i></i></span><svg class="win-x"><use href="#winx"/></svg></div>
           <div class="fb-body">
-            <div class="fb-head"><div class="fb-av" style="background:#ffe3ef"><div class="buddy"><div class="bd"></div><i class="eye l"></i><i class="eye r"></i><i class="mouth"></i></div></div><div class="fb-who"><span>evelyn</span><span class="fb-handle">@companion</span></div><span class="fb-follow"><svg><use href="#person-add"/></svg></span></div>
-            <p class="fb-text">pick me on the first screen and press enter. i'll be waiting right on your desktop.</p>
-            <p class="fb-time">companion · v0.1.1</p>
+            <div class="fb-head"><div class="fb-av" style="background:#ffe3ef"><div class="buddy"><div class="bd"></div><i class="eye l"></i><i class="eye r"></i><i class="mouth"></i></div></div><div class="fb-who"><span>in mail</span><span class="fb-handle">@you</span></div><span class="fb-follow"><svg><use href="#person-add"/></svg></span></div>
+            <p class="fb-text">“hi sam, thanks for the notes. i'll send the final draft tonight.”</p>
+            <p class="fb-time">dictated · mail</p>
           </div>
         </div>
         <div class="fb-card" style="--tint:#30b0c733">
           <div class="fb-bar"><span class="dots"><i></i><i></i><i></i></span><svg class="win-x"><use href="#winx"/></svg></div>
           <div class="fb-body">
-            <div class="fb-head"><div class="fb-av app"><svg viewBox="0 0 48 48" fill="#fff"><use href="#star4"/></svg></div><div class="fb-who"><span>keychain</span><span class="fb-handle">@mightystar</span></div><span class="fb-follow"><svg><use href="#person-add"/></svg></span></div>
+            <div class="fb-head"><div class="fb-av app"><svg viewBox="0 0 48 48" fill="#fff"><use href="#mark"/></svg></div><div class="fb-who"><span>keychain</span><span class="fb-handle">@yapper</span></div><span class="fb-follow"><svg><use href="#person-add"/></svg></span></div>
             <p class="fb-text">your groq or openai key is verified once with your provider, then saved in your mac's keychain.</p>
-            <p class="fb-time">privacy · v0.1.1</p>
+            <p class="fb-time">privacy</p>
           </div>
         </div>
         <div class="fb-card m-hide" style="--tint:#ff3b3026">
           <div class="fb-bar"><span class="dots"><i></i><i></i><i></i></span><svg class="win-x"><use href="#winx"/></svg></div>
           <div class="fb-body">
-            <div class="fb-head"><div class="fb-av app"><svg viewBox="0 0 48 48" fill="#fff"><use href="#star4"/></svg></div><div class="fb-who"><span>setup</span><span class="fb-handle">@mightystar</span></div><span class="fb-follow"><svg><use href="#person-add"/></svg></span></div>
-            <p class="fb-text">no developer tools. no separate python install. drag it into applications and open it.</p>
-            <p class="fb-time">install · v0.1.1</p>
+            <div class="fb-head"><div class="fb-av app"><svg viewBox="0 0 48 48" fill="#fff"><use href="#mark"/></svg></div><div class="fb-who"><span>setup</span><span class="fb-handle">@yapper</span></div><span class="fb-follow"><svg><use href="#person-add"/></svg></span></div>
+            <p class="fb-text">no developer tools. drag it into applications, allow the microphone, and start talking.</p>
+            <p class="fb-time">install</p>
           </div>
         </div>
       </div>
@@ -319,23 +322,23 @@
         <div class="fb-card" style="--tint:#007aff33">
           <div class="fb-bar"><span class="dots"><i></i><i></i><i></i></span><svg class="win-x"><use href="#winx"/></svg></div>
           <div class="fb-body">
-            <div class="fb-head"><div class="fb-av" style="background:#e2f1ff"><div class="buddy blue"><div class="bd"></div><i class="eye l"></i><i class="eye r"></i><i class="mouth"></i></div></div><div class="fb-who"><span>lynae</span><span class="fb-handle">@companion</span></div><span class="fb-follow"><svg><use href="#person-add"/></svg></span></div>
-            <p class="fb-text">right-click me any time. chat, voice, settings and view options are all in there.</p>
-            <p class="fb-time">companion · v0.1.1</p>
+            <div class="fb-head"><div class="fb-av" style="background:#e2f1ff"><div class="buddy blue"><div class="bd"></div><i class="eye l"></i><i class="eye r"></i><i class="mouth"></i></div></div><div class="fb-who"><span>in notes</span><span class="fb-handle">@you</span></div><span class="fb-follow"><svg><use href="#person-add"/></svg></span></div>
+            <p class="fb-text">“groceries: eggs, spinach, oat milk and something for dessert.”</p>
+            <p class="fb-time">dictated · notes</p>
           </div>
         </div>
         <div class="fb-card" style="--tint:#ff950033">
           <div class="fb-bar"><span class="dots"><i></i><i></i><i></i></span><svg class="win-x"><use href="#winx"/></svg></div>
           <div class="fb-body">
-            <div class="fb-head"><div class="fb-av app"><svg viewBox="0 0 48 48" fill="#fff"><use href="#star4"/></svg></div><div class="fb-who"><span>local memory</span><span class="fb-handle">@mightystar</span></div><span class="fb-follow"><svg><use href="#person-add"/></svg></span></div>
-            <p class="fb-text">chats and memory are stored on your mac. conversation context only goes to your ai provider when you ask for a reply.</p>
-            <p class="fb-time">privacy · v0.1.1</p>
+            <div class="fb-head"><div class="fb-av app"><svg viewBox="0 0 48 48" fill="#fff"><use href="#mark"/></svg></div><div class="fb-who"><span>your audio</span><span class="fb-handle">@yapper</span></div><span class="fb-follow"><svg><use href="#person-add"/></svg></span></div>
+            <p class="fb-text">your voice goes only to the provider you picked, groq or openai, to be turned into text.</p>
+            <p class="fb-time">privacy</p>
           </div>
         </div>
         <div class="fb-card m-hide" style="--tint:#5856d633">
           <div class="fb-bar"><span class="dots"><i></i><i></i><i></i></span><svg class="win-x"><use href="#winx"/></svg></div>
           <div class="fb-body">
-            <div class="fb-head"><div class="fb-av app"><svg viewBox="0 0 48 48" fill="#fff"><use href="#star4"/></svg></div><div class="fb-who"><span>discord</span><span class="fb-handle">@mightystar</span></div><span class="fb-follow"><svg><use href="#person-add"/></svg></span></div>
+            <div class="fb-head"><div class="fb-av app"><svg viewBox="0 0 48 48" fill="#fff"><use href="#mark"/></svg></div><div class="fb-who"><span>discord</span><span class="fb-handle">@yapper</span></div><span class="fb-follow"><svg><use href="#person-add"/></svg></span></div>
             <p class="fb-text">bugs, ideas or just want to say hi? come hang out with us on discord.</p>
             <p class="fb-time">community</p>
           </div>
@@ -346,25 +349,25 @@
         <div class="fb-card" style="--tint:#ff2d5526">
           <div class="fb-bar"><span class="dots"><i></i><i></i><i></i></span><svg class="win-x"><use href="#winx"/></svg></div>
           <div class="fb-body">
-            <div class="fb-head"><div class="fb-av" style="background:#e3fff4"><div class="buddy mint"><div class="bd"></div><i class="eye l"></i><i class="eye r"></i><i class="mouth"></i></div></div><div class="fb-who"><span>lucy</span><span class="fb-handle">@companion</span></div><span class="fb-follow"><svg><use href="#person-add"/></svg></span></div>
-            <p class="fb-text">i speak english right out of the box. want another language? i'll grab the pack when you ask.</p>
-            <p class="fb-time">companion · v0.1.1</p>
+            <div class="fb-head"><div class="fb-av" style="background:#e3fff4"><div class="buddy mint"><div class="bd"></div><i class="eye l"></i><i class="eye r"></i><i class="mouth"></i></div></div><div class="fb-who"><span>in messages</span><span class="fb-handle">@you</span></div><span class="fb-follow"><svg><use href="#person-add"/></svg></span></div>
+            <p class="fb-text">“on my way, be there in ten.”</p>
+            <p class="fb-time">dictated · messages</p>
           </div>
         </div>
         <div class="fb-card" style="--tint:#ffcc0033">
           <div class="fb-bar"><span class="dots"><i></i><i></i><i></i></span><svg class="win-x"><use href="#winx"/></svg></div>
           <div class="fb-body">
-            <div class="fb-head"><div class="fb-av" style="background:#fff6d9"><div class="buddy sun"><div class="bd"></div><i class="eye l"></i><i class="eye r"></i><i class="mouth"></i></div></div><div class="fb-who"><span>rover</span><span class="fb-handle">@companion</span></div><span class="fb-follow"><svg><use href="#person-add"/></svg></span></div>
-            <p class="fb-text">i hang out in overlay mode, so i'm always around without getting in your way.</p>
-            <p class="fb-time">companion · v0.1.1</p>
+            <div class="fb-head"><div class="fb-av" style="background:#fff6d9"><div class="buddy sun"><div class="bd"></div><i class="eye l"></i><i class="eye r"></i><i class="mouth"></i></div></div><div class="fb-who"><span>in your editor</span><span class="fb-handle">@you</span></div><span class="fb-follow"><svg><use href="#person-add"/></svg></span></div>
+            <p class="fb-text">“todo: retry the upload when the network comes back.”</p>
+            <p class="fb-time">dictated · code</p>
           </div>
         </div>
         <div class="fb-card m-hide" style="--tint:#34c75926">
           <div class="fb-bar"><span class="dots"><i></i><i></i><i></i></span><svg class="win-x"><use href="#winx"/></svg></div>
           <div class="fb-body">
-            <div class="fb-head"><div class="fb-av app"><svg viewBox="0 0 48 48" fill="#fff"><use href="#star4"/></svg></div><div class="fb-who"><span>requirements</span><span class="fb-handle">@mightystar</span></div><span class="fb-follow"><svg><use href="#person-add"/></svg></span></div>
-            <p class="fb-text">apple silicon (m1 or later) on macos 13.5+. internet is needed for replies and first-use character downloads.</p>
-            <p class="fb-time">mac · v0.1.1</p>
+            <div class="fb-head"><div class="fb-av app"><svg viewBox="0 0 48 48" fill="#fff"><use href="#mark"/></svg></div><div class="fb-who"><span>requirements</span><span class="fb-handle">@yapper</span></div><span class="fb-follow"><svg><use href="#person-add"/></svg></span></div>
+            <p class="fb-text">apple silicon (m1 or later) on macos 13.5+. internet is needed to turn speech into text.</p>
+            <p class="fb-time">mac</p>
           </div>
         </div>
       </div>
@@ -372,7 +375,7 @@
 
     <div class="fb-banner reveal">
       <div class="fb-banner-thumb" aria-hidden="true"><div class="buddy"><div class="bd"></div><i class="eye l"></i><i class="eye r"></i><i class="blush l"></i><i class="blush r"></i><i class="mouth"></i></div></div>
-      <div class="fb-banner-inner">v0.1.1 is out now for apple silicon macs. <a class="fb-banner-link" href="https://github.com/venkateshannabathina/mighty_star_web/releases/download/v0.1.1/MightyStar-0.1.1-macOS-arm64.dmg">say hi</a></div>
+      <div class="fb-banner-inner">yapper is out now for apple silicon macs. <a class="fb-banner-link" href="#get-yapper">get it</a></div>
     </div>
   </section>
 
@@ -383,7 +386,7 @@
     <div class="pr-inner">
       <div class="pr-header reveal rv-late">
         <div class="plabel">pricing</div>
-        <h2 class="pr-title">mighty star, your way</h2>
+        <h2 class="pr-title">yapper, your way</h2>
         <p class="pr-sub">a free app. you bring the ai.</p>
       </div>
 
@@ -403,16 +406,16 @@
             <div class="pr-price-block">
               <span class="pr-price">$0</span>
               <p class="pr-price-note">free download, no card needed</p>
-              <a class="btn white pr-cta" href="https://github.com/venkateshannabathina/mighty_star_web/releases/download/v0.1.1/MightyStar-0.1.1-macOS-arm64.dmg"><i class="gloss"></i><span>download free</span></a>
+              <a class="btn white pr-cta" href="#get-yapper"><i class="gloss"></i><span>download free</span></a>
             </div>
             <div class="pr-divider"></div>
             <div class="pr-inc">
               <p class="pr-inc-label">includes</p>
-              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>evelyn, lynae, lucy and rover</span></div>
-              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>overlay mode on your desktop</span></div>
-              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>chat and voice</span></div>
-              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>english voice built in</span></div>
-              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>chats and memory kept locally</span></div>
+              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>push-to-talk dictation</span></div>
+              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>types right at your cursor</span></div>
+              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>works in any app with a text field</span></div>
+              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>groq or openai speech models</span></div>
+              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>simple install, no dev tools</span></div>
             </div>
           </div>
         </div>
@@ -435,7 +438,7 @@
               <div class="pr-inc-row"><svg><use href="#check"/></svg><span>works with groq or openai</span></div>
               <div class="pr-inc-row"><svg><use href="#check"/></svg><span>verified with your provider once</span></div>
               <div class="pr-inc-row"><svg><use href="#check"/></svg><span>saved in your mac's keychain</span></div>
-              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>sent only when you ask for a reply</span></div>
+              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>audio sent only to your provider</span></div>
               <div class="pr-inc-row"><svg><use href="#check"/></svg><span>you control the bill</span></div>
             </div>
           </div>
@@ -450,7 +453,7 @@
             <div class="pr-price-block">
               <span class="pr-price">$0</span>
               <p class="pr-price-note">free to join, always</p>
-              <a class="btn white pr-cta" href="https://discord.gg/FeKcy3sMdG"><i class="gloss"></i><span>join discord</span></a>
+              <a class="btn white pr-cta" href="#yapper-discord"><i class="gloss"></i><span>join discord</span></a>
             </div>
             <div class="pr-divider"></div>
             <div class="pr-inc">
@@ -493,35 +496,35 @@
     <div class="plabel faq-plabel reveal rv-late">faq</div>
     <div class="faq-gif reveal" aria-hidden="true"><span class="q">?</span><div class="buddy sun"><div class="bd"></div><i class="eye l"></i><i class="eye r"></i><i class="blush l"></i><i class="blush r"></i><i class="mouth"></i></div></div>
     <h2 class="faq-title reveal rv-late">frequently asked questions</h2>
-    <p class="faq-sub reveal rv-late">what to know about mighty star, privacy, and getting started.</p>
+    <p class="faq-sub reveal rv-late">what to know about yapper, privacy, and getting started.</p>
 
     <div class="faq-list reveal">
       <div class="faq-item open" role="button" aria-expanded="true" tabindex="0">
-        <div class="faq-row"><div class="faq-text"><p class="faq-q">what is mighty star?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">a life companion that lives on your mac. pick evelyn, lynae, lucy or rover and they stay on your desktop in overlay mode, ready to chat or talk whenever you are.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
+        <div class="faq-row"><div class="faq-text"><p class="faq-q">what is yapper?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">voice dictation for your mac. hold a shortcut, say what you want to write, and yapper types it wherever your cursor is.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
       </div>
       <div class="faq-item" role="button" aria-expanded="false" tabindex="0">
-        <div class="faq-row"><div class="faq-text"><p class="faq-q">is my data private?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">your chats and memory are stored locally on your mac. conversation context is only sent to the ai provider you chose, groq or openai, when you ask for a reply.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
+        <div class="faq-row"><div class="faq-text"><p class="faq-q">is my voice private?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">your audio is sent only to the ai provider you chose, groq or openai, to be turned into text.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
       </div>
       <div class="faq-item" role="button" aria-expanded="false" tabindex="0">
-        <div class="faq-row"><div class="faq-text"><p class="faq-q">where is my api key stored?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">in your mac's keychain. mighty star checks it with your provider once when you add it.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
+        <div class="faq-row"><div class="faq-text"><p class="faq-q">where is my api key stored?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">in your mac's keychain. yapper checks it with your provider once when you add it.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
       </div>
       <div class="faq-item" role="button" aria-expanded="false" tabindex="0">
-        <div class="faq-row"><div class="faq-text"><p class="faq-q">how do i talk to my companion?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">right-click the character for chat, voice, settings and view options.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
+        <div class="faq-row"><div class="faq-text"><p class="faq-q">how do i dictate?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">click into any text field, hold your shortcut, talk, and let go. your words show up right at the cursor.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
       </div>
       <div class="faq-item" role="button" aria-expanded="false" tabindex="0">
-        <div class="faq-row"><div class="faq-text"><p class="faq-q">what do i need to run it?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">a mac with apple silicon (m1 or later) on macos 13.5 or higher, plus an internet connection for ai replies and first-use character downloads. no developer tools or separate python install needed.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
+        <div class="faq-row"><div class="faq-text"><p class="faq-q">what do i need to run it?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">a mac with apple silicon (m1 or later) on macos 13.5 or higher, a microphone, and an internet connection to turn speech into text. no developer tools needed.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
       </div>
       <div class="faq-item" role="button" aria-expanded="false" tabindex="0">
         <div class="faq-row"><div class="faq-text"><p class="faq-q">is it free?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">the app is free. you add your own groq or openai api key, and your provider may charge for usage.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
       </div>
       <div class="faq-item" role="button" aria-expanded="false" tabindex="0">
-        <div class="faq-row"><div class="faq-text"><p class="faq-q">which languages can it speak?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">english voice resources come with the app. extra language packs download when you need them.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
+        <div class="faq-row"><div class="faq-text"><p class="faq-q">which languages does it understand?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">yapper uses your provider's speech-to-text model, so it understands the languages that model supports.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
       </div>
       <div class="faq-item" role="button" aria-expanded="false" tabindex="0">
         <div class="faq-row"><div class="faq-text"><p class="faq-q">macos won't open the app. what now?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">this independent build is locally signed and not apple-notarized. try opening it once, then go to system settings → privacy &amp; security → open anyway if you trust the download. keep gatekeeper on. the <a href="install.html">installation guide</a> walks through every step.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
       </div>
       <div class="faq-item" role="button" aria-expanded="false" tabindex="0">
-        <div class="faq-row"><div class="faq-text"><p class="faq-q">can i sign in with google?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">not yet. google account sign-in isn't part of v0.1.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
+        <div class="faq-row"><div class="faq-text"><p class="faq-q">why does it ask for microphone and accessibility access?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">the microphone lets yapper hear you, and accessibility lets it type into other apps for you. you can change both any time in system settings → privacy &amp; security.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
       </div>
     </div>
   </section>
@@ -541,30 +544,30 @@
         <p class="footer-head">product</p>
         <a class="footer-link" href="#features">features</a>
         <a class="footer-link" href="#pricing">pricing</a>
-        <a class="footer-link" href="https://github.com/venkateshannabathina/mighty_star_web/releases/download/v0.1.1/MightyStar-0.1.1-macOS-arm64.dmg">for mac</a>
+        <a class="footer-link" href="#get-yapper">for mac</a>
         <a class="footer-link" href="install.html">install guide</a>
       </div>
       <div class="footer-col">
         <p class="footer-head">resources</p>
-        <a class="footer-link" href="https://github.com/venkateshannabathina/mighty_star_web/releases/tag/v0.1.1">release notes</a>
+        <a class="footer-link" href="#yapper-changelog">release notes</a>
         <span class="footer-link">privacy policy</span>
         <span class="footer-link">terms of use</span>
-        <a class="footer-link" href="https://discord.gg/FeKcy3sMdG">support</a>
+        <a class="footer-link" href="#yapper-discord">support</a>
       </div>
       <div class="footer-col">
         <p class="footer-head">connect</p>
-        <a class="footer-link" href="https://www.instagram.com/mightystar.ai/">instagram</a>
-        <a class="footer-link" href="https://x.com/mightystarai?s=11">x (twitter)</a>
-        <a class="footer-link" href="https://discord.gg/FeKcy3sMdG">discord</a>
+        <a class="footer-link" href="#yapper-instagram">instagram</a>
+        <a class="footer-link" href="#yapper-x">x (twitter)</a>
+        <a class="footer-link" href="#yapper-discord">discord</a>
       </div>
       <div class="footer-col">
         <p class="footer-head">disclaimer</p>
-        <p class="footer-disc">*mighty star only sends your conversation to your chosen ai provider when you ask for a reply - chats and memory stay on your mac*</p>
+        <p class="footer-disc">*yapper sends your audio only to the ai provider you choose, to turn it into text*</p>
       </div>
     </div>
 
-    <div class="footer-mark" aria-label="mighty star"><svg id="wordmark" role="img" aria-label="mighty star"></svg></div>
-    <p class="footer-copy">© mighty star 2026</p>
+    <div class="footer-mark" aria-label="yapper"><svg id="wordmark" role="img" aria-label="yapper"></svg></div>
+    <p class="footer-copy">© yapper 2026</p>
   </footer>
 
 </main>
