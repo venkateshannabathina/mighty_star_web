@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>yapper for mac</title>
+  <meta name="description" content="download yapper, voice dictation for your mac.">
+  <meta name="theme-color" content="#f5f5f5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%235b3f9e'/%3E%3Cpath d='M20 14h24a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H30l-9 7 1.6-7.4A8 8 0 0 1 12 34V22a8 8 0 0 1 8-8z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Caveat:wght@700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      var fit = function () {
+        var w = document.documentElement.clientWidth || window.innerWidth;
+        document.documentElement.style.setProperty('--z', w >= 1024 ? (w / 1440) : 1);
+      };
+      fit();
+      window.addEventListener('resize', fit);
+    })();
+  </script>
+</head>
+<body>
+
+<!-- yapper links: put your real .dmg link in the "#get-yapper" download button on this page.
+     replace "#yapper-changelog", "#yapper-discord", "#yapper-instagram" and "#yapper-x" below with your real links. -->
+
+<!-- shared svg symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="fold-back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb0ee"/><stop offset="1" stop-color="#2f97e0"/></linearGradient>
+    <linearGradient id="fold-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ed8fd"/><stop offset="1" stop-color="#5fc0f6"/></linearGradient>
+    <linearGradient id="bub-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6e6ff"/><stop offset=".42" stop-color="#9ec5ff"/><stop offset="1" stop-color="#d2f1f7"/></linearGradient>
+    <linearGradient id="bub-orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9d6"/><stop offset=".42" stop-color="#ffc999"/><stop offset="1" stop-color="#ffe9d6"/></linearGradient>
+    <linearGradient id="bub-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6fffb"/><stop offset=".42" stop-color="#00c8b3"/><stop offset="1" stop-color="#d6fffb"/></linearGradient>
+    <linearGradient id="trash-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfd3d8"/><stop offset=".5" stop-color="#f4f6f8"/><stop offset="1" stop-color="#c3c7cc"/></linearGradient>
+    <symbol id="folder" viewBox="0 0 72 56">
+      <path d="M4 7a5 5 0 0 1 5-5h17.5c1.9 0 3.1.7 4.3 2.1L34 8h29a5 5 0 0 1 5 5v36a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" fill="url(#fold-back)"/>
+      <path d="M2 18a5 5 0 0 1 5-5h58a5 5 0 0 1 5 5v31a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill="url(#fold-front)"/>
+      <path d="M2 18a5 5 0 0 1 5-5h58a5 5 0 0 1 5 5v1.4H2z" fill="#fff" opacity=".38"/>
+      <path d="M2 49v.2a5 5 0 0 0 5 5h58a5 5 0 0 0 5-5V49z" fill="#1f7fc4" opacity=".25"/>
+    </symbol>
+    <linearGradient id="app-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a6dff"/><stop offset="1" stop-color="#4b2fb4"/></linearGradient>
+    <symbol id="appicon" viewBox="0 0 64 64">
+      <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#app-g)"/>
+      <path d="M16 2h32a14 14 0 0 1 14 14v6H2v-6A14 14 0 0 1 16 2z" fill="#fff" opacity=".12"/>
+      <path d="M22 16h20a8 8 0 0 1 8 8v9a8 8 0 0 1-8 8H31.5l-8.3 6.6 1.5-6.8A8 8 0 0 1 14 33v-9a8 8 0 0 1 8-8z" fill="#fff"/>
+      <ellipse cx="28.6" cy="28.6" rx="1.9" ry="2.8" fill="#3d2a7a"/><ellipse cx="35.4" cy="28.6" rx="1.9" ry="2.8" fill="#3d2a7a"/>
+    </symbol>
+    <symbol id="mark" viewBox="0 0 48 48">
+      <path d="M12 7h24a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H22l-9 7 1.6-7.4A8 8 0 0 1 4 27V15a8 8 0 0 1 8-8z"/>
+    </symbol>
+    <symbol id="check" viewBox="0 0 16 16">
+      <circle cx="8" cy="8" r="8" fill="#000"/>
+      <path d="M4.6 8.3l2.2 2.2 4.6-4.8" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="winx" viewBox="0 0 8 8"><path d="M1 1l6 6M7 1L1 7" stroke="#000" stroke-width="1.3" stroke-linecap="round"/></symbol>
+    <symbol id="plus" viewBox="0 0 20 20"><path d="M10 3.5v13M3.5 10h13" stroke="#000" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="person-add" viewBox="0 0 20 20"><circle cx="8" cy="6.5" r="3.2" fill="currentColor"/><path d="M2 16.2c.4-3.2 2.9-5 6-5s5.6 1.8 6 5z" fill="currentColor"/><path d="M15.5 6.5v5M13 9h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="dl" viewBox="0 0 20 20"><path d="M10 3v9.5M6 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15.5h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="book" viewBox="0 0 20 20"><path d="M3.5 4.2c2.4-.7 4.6-.5 6.5 1v11c-1.9-1.5-4.1-1.7-6.5-1zM16.5 4.2c-2.4-.7-4.6-.5-6.5 1v11c1.9-1.5 4.1-1.7 6.5-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ======================= menubar ======================= -->
+<header class="menubar">
+  <div class="menubar-row">
+    <div class="left">
+      <nav class="menu-items" aria-label="main">
+        <a class="nav-brand" href="index.html">yapper</a>
+        <a href="index.html#features">features</a>
+        <a href="index.html#pricing">pricing</a>
+        <a href="trust.html">trust</a>
+        <a href="#yapper-changelog">changelog</a>
+      </nav>
+    </div>
+
+    <a class="logo-link" href="index.html" aria-label="yapper home">
+      <svg class="ms-logo" viewBox="0 0 54 35" aria-hidden="true">
+        <g class="star">
+          <path d="M18 4h18a7.5 7.5 0 0 1 7.5 7.5v8A7.5 7.5 0 0 1 36 27H24.5l-7.2 5.6 1.1-5.8A7.5 7.5 0 0 1 10.5 19.5v-8A7.5 7.5 0 0 1 18 4z" fill="none" stroke="#000" stroke-width="2.4" stroke-linejoin="round"/>
+          <g class="eyes"><ellipse cx="24.4" cy="15.6" rx="1.25" ry="1.9"/><ellipse cx="29.6" cy="15.6" rx="1.25" ry="1.9"/></g>
+        </g>
+      </svg>
+    </a>
+
+    <div class="right">
+      <div class="status">
+        <span class="status-item">
+          <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.2l1.6-1.9a2.3 2.3 0 0 0-3.2 0zM3.7 8.6l1.2 1.4a4.6 4.6 0 0 1 6.2 0l1.2-1.4a6.4 6.4 0 0 0-8.6 0zM1 5.4l1.2 1.4a8.6 8.6 0 0 1 11.6 0L15 5.4a10.4 10.4 0 0 0-14 0z" fill="currentColor"/></svg>
+          <span class="status-pop" aria-hidden="true"><span class="status-pill"><i class="gl"></i><span class="status-pill-main"><svg viewBox="0 0 16 16"><path d="M8 13.2l1.6-1.9a2.3 2.3 0 0 0-3.2 0zM3.7 8.6l1.2 1.4a4.6 4.6 0 0 1 6.2 0l1.2-1.4a6.4 6.4 0 0 0-8.6 0zM1 5.4l1.2 1.4a8.6 8.6 0 0 1 11.6 0L15 5.4a10.4 10.4 0 0 0-14 0z" fill="currentColor"/></svg><span class="status-name">home wi-fi</span></span><svg class="status-end" viewBox="0 0 12 12"><path d="M2.5 6.3l2.3 2.2 4.7-5" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        </span>
+        <span class="status-item">
+          <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 9.5V8a5 5 0 0 1 10 0v1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="9" width="3" height="5" rx="1.2" fill="currentColor"/><rect x="11" y="9" width="3" height="5" rx="1.2" fill="currentColor"/></svg>
+          <span class="status-pop" aria-hidden="true"><span class="status-pill"><i class="gl"></i><span class="status-pill-main"><svg viewBox="0 0 16 16"><path d="M3 9.5V8a5 5 0 0 1 10 0v1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="9" width="3" height="5" rx="1.2" fill="currentColor"/><rect x="11" y="9" width="3" height="5" rx="1.2" fill="currentColor"/></svg><span class="status-name">lofi for focus</span><span class="eq"><i></i><i></i><i></i><i></i><i></i></span></span></span></span>
+        </span>
+        <span class="status-item">
+          <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.8l7 6.2L8 14V2l3.5 3L4.5 11.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          <span class="status-pop" aria-hidden="true"><span class="status-pill"><i class="gl"></i><span class="status-pill-main"><svg viewBox="0 0 16 16"><path d="M3 9.5V8a5 5 0 0 1 10 0v1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="9" width="3" height="5" rx="1.2" fill="currentColor"/><rect x="11" y="9" width="3" height="5" rx="1.2" fill="currentColor"/></svg><span class="status-name">my airpods</span></span><svg class="status-end" viewBox="0 0 12 12"><path d="M2.5 6.3l2.3 2.2 4.7-5" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        </span>
+        <svg class="battery" viewBox="0 0 24 14" aria-hidden="true"><rect x=".75" y=".75" width="20" height="12.5" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="2.6" y="2.6" width="13" height="8.8" rx="2" fill="currentColor"/><path d="M22.4 5v4c.8-.3 1.1-1 1.1-2s-.3-1.7-1.1-2z" fill="currentColor"/></svg>
+      </div>
+      <span class="time" id="clock">9:41 AM</span>
+      <a class="get-ms" href="mac.html"><b>get yapper</b></a>
+      <button class="menu-toggle" type="button" aria-label="menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="16" height="6" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12.5" cy="5" r="1.8" fill="currentColor"/><rect x="1" y="10" width="16" height="6" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5.5" cy="13" r="1.8" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobile-nav" aria-label="mobile">
+  <a href="index.html#features">features</a>
+  <a href="index.html#pricing">pricing</a>
+  <a href="trust.html">trust</a>
+  <a href="#yapper-changelog">changelog</a>
+  <a class="cta" href="mac.html">download for mac</a>
+</nav>
+
+<main class="stage" id="top">
+
+  <!-- ======================= download for mac ======================= -->
+  <section class="dl">
+
+    <!-- desktop: download button + two install steps -->
+    <div class="dl-desk">
+      <h1 class="dl-h1 reveal">download yapper<br>for mac</h1>
+      <a class="btn blue dl-btn reveal rv-late" href="#get-yapper"><i class="gloss"></i><svg class="ico" aria-hidden="true"><use href="#dl"/></svg><span>download for mac</span></a>
+
+      <div class="dl-steps reveal">
+        <div class="dl-step">
+          <span class="dl-num">1</span>
+          <div class="dl-card blue">
+            <div class="dl-dock">
+              <svg class="dl-fold" aria-hidden="true"><use href="#folder"/></svg>
+              <span class="dl-sep"></span>
+              <span class="dl-file">
+                <span class="dl-tip">downloads</span>
+                <svg viewBox="0 0 44 54" aria-hidden="true"><path d="M3 4a3 3 0 0 1 3-3h24l11 11v38a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="#fff" stroke="#00000033"/><path d="M30 1v8a3 3 0 0 0 3 3h8" fill="#f1f1f1" stroke="#00000033"/><use href="#appicon" x="10" y="20" width="24" height="24"/></svg>
+                <svg class="dl-cursor" viewBox="0 0 18 26" style="left:34px;top:40px" aria-hidden="true"><path d="M1.5 1.5v19.2l4.6-4.4 3 7.2 3.2-1.4-3-7h6.4z" fill="#000" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              </span>
+              <svg class="dl-trash" viewBox="0 0 51 51" aria-hidden="true">
+                <path d="M10 13h31l-2.6 33.2A3 3 0 0 1 35.4 49H15.6a3 3 0 0 1-3-2.8z" fill="url(#trash-g)" stroke="#0000002e"/>
+                <path d="M17 17l1.2 28M25.5 17v28M34 17l-1.2 28" stroke="#0000001f" stroke-width="1.6"/>
+                <rect x="8" y="8" width="35" height="6" rx="2" fill="#e9ecef" stroke="#0000002e"/>
+              </svg>
+            </div>
+          </div>
+          <p class="dl-cap">open <b>Yapper.dmg</b> from your downloads</p>
+        </div>
+
+        <div class="dl-step">
+          <span class="dl-num">2</span>
+          <div class="dl-card yellow">
+            <div class="dl-win">
+              <div class="dl-win-bar"><span class="dots sm"><i></i><i></i><i></i></span><span class="t">yapper</span></div>
+              <div class="dl-win-body">
+                <div class="dl-item"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#appicon"/></svg><span>yapper</span></div>
+                <svg class="dl-arrow" viewBox="0 0 50 16" aria-hidden="true"><path d="M2 11c14-8 30-8 44-1" fill="none" stroke="#000" stroke-width="1.3" stroke-dasharray="3 3" stroke-linecap="round"/><path d="M41 5.5l5.2 4.6-6.4 2.4" fill="none" stroke="#000" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <div class="dl-item"><svg class="dl-apps" viewBox="0 0 72 56" aria-hidden="true"><use href="#folder"/></svg><span>applications</span></div>
+                <svg class="dl-cursor" viewBox="0 0 18 26" style="left:64px;top:76px" aria-hidden="true"><path d="M1.5 1.5v19.2l4.6-4.4 3 7.2 3.2-1.4-3-7h6.4z" fill="#000" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+          </div>
+          <p class="dl-cap">drag <b>yapper</b> into applications</p>
+        </div>
+      </div>
+
+      <p class="dl-more">first time? follow the <a href="install.html">installation guide</a><span class="dl-dot">·</span>need help? <a href="#yapper-discord">ask us on discord</a></p>
+    </div>
+
+    <!-- phone: yapper is a mac app, so send the link to yourself -->
+    <div class="dl-phone">
+      <div class="dl-phone-bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">open on your mac</span></div>
+      <div class="dl-phone-body">
+        <svg class="dl-phone-logo" viewBox="0 0 54 35" aria-hidden="true"><path d="M18 4h18a7.5 7.5 0 0 1 7.5 7.5v8A7.5 7.5 0 0 1 36 27H24.5l-7.2 5.6 1.1-5.8A7.5 7.5 0 0 1 10.5 19.5v-8A7.5 7.5 0 0 1 18 4z" fill="none" stroke="#000" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="24.4" cy="15.6" rx="1.25" ry="1.9"/><ellipse cx="29.6" cy="15.6" rx="1.25" ry="1.9"/></svg>
+        <h1 class="dl-phone-h">yapper lives on your mac.<br>send yourself the link.</h1>
+        <p class="dl-phone-sub">it's a mac app, so the download only works there.</p>
+        <button class="btn blue dl-share" type="button" id="dl-share"><i class="gloss"></i><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 12.5V3M6.5 6.2L10 2.8l3.5 3.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 9H5.2A1.7 1.7 0 0 0 3.5 10.7v5.1c0 .9.8 1.7 1.7 1.7h9.6c.9 0 1.7-.8 1.7-1.7v-5.1c0-.9-.8-1.7-1.7-1.7h-1.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>share the link</span></button>
+        <p class="dl-phone-note">or open this page on your mac</p>
+        <p class="dl-phone-note">need help? <a href="#yapper-discord">ask us on discord</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="assets/site.js"></script>
+<script>
+  (function () {
+    var btn = document.getElementById('dl-share');
+    if (!btn) return;
+    var label = btn.querySelector('span');
+    btn.addEventListener('click', function () {
+      var url = location.href.split('#')[0];
+      if (navigator.share) {
+        navigator.share({ title: 'yapper for mac', text: 'download yapper on your mac', url: url }).catch(function () {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(function () {
+          label.textContent = 'link copied';
+          setTimeout(function () { label.textContent = 'share the link'; }, 2000);
+        });
+      }
+    });
+  })();
+</script>
+</body>
+</html>
