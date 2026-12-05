@@ -305,7 +305,7 @@
     });
   }
 
-  /* ---------------- footer wordmark (folders on a pixel grid) ---------------- */
+  /* ---------------- footer wordmark (sunflowers on a pixel grid) ---------------- */
   var glyphs = {
     m: ['.....', '.....', 'XXXX.', 'X.X.X', 'X.X.X', 'X.X.X', 'X.X.X', '.....', '.....'],
     i: ['X', '.', 'X', 'X', 'X', 'X', 'X', '.', '.'],
@@ -331,13 +331,19 @@
       col += g[0].length + 1;
     }
     col -= 1;
-    var cw = 1100 / col, rh = cw * 21 / 20, fw = cw * 1.8;
-    mark.setAttribute('viewBox', '0 0 1139 ' + (rh * 9 + fw * 56 / 72).toFixed(0));
+    var cw = 1100 / col, rh = cw * 21 / 20, fs = cw * 1.5;
+    mark.setAttribute('viewBox', '0 0 1139 ' + (rh * 8 + fs).toFixed(0));
     cells.sort(function (p, q2) { return p[1] - q2[1] || p[0] - q2[0]; });
     var seed = 7;
     var rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280 - .5; };
     cells.forEach(function (p) {
-      useFolder(mark, 19.5 + p[0] * cw - (fw - cw) / 2 + rnd() * 3, p[1] * rh + rnd() * 3, +fw.toFixed(1));
+      var u = document.createElementNS(SVGNS, 'use');
+      u.setAttribute('href', '#sunflower' + Math.floor((rnd() + .5) * 2.999));
+      u.setAttribute('x', (19.5 + p[0] * cw + (cw - fs) / 2 + rnd() * 3).toFixed(1));
+      u.setAttribute('y', (p[1] * rh + rnd() * 3).toFixed(1));
+      u.setAttribute('width', fs.toFixed(1));
+      u.setAttribute('height', fs.toFixed(1));
+      mark.appendChild(u);
     });
   }
 
