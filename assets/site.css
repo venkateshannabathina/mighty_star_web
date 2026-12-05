@@ -760,7 +760,7 @@ button { font: inherit; }
 .seg { display: inline-flex; padding: 2px; border-radius: 8px; background: #0000000f; margin-bottom: 12px; }
 .seg span { padding: 4px 14px; border-radius: 6px; color: #0009; }
 .seg span.on { background: #fff; color: #000; box-shadow: 0 1px 2px #0002; font-weight: 500; }
-.field { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; background: #f2f2f4; box-shadow: inset 0 0 0 .5px #0000001f; font-family: var(--mono); font-size: 12px; color: #000b; }
+.field { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; background: #f2f2f4; box-shadow: inset 0 0 0 .5px #0000001f; font-size: 13px; color: #000b; }
 .field .ok { margin-left: auto; font-family: "Inter", sans-serif; color: #12a150; font-weight: 600; }
 .verified { margin: 8px 0 14px; color: #12a150; font-size: 12px; }
 .pref-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-top: 1px solid #0000000d; }
@@ -1054,6 +1054,7 @@ button { font: inherit; }
   text-shadow: none;
   white-space: nowrap;
 }
+.pr-per { margin-left: 4px; color: #00000080; font-size: 18px; font-weight: 400; letter-spacing: -.4px; text-shadow: none; }
 .pr-price-note { margin-top: 12px; color: #000; font-size: 14px; line-height: 1; letter-spacing: -.42px; }
 .pr-cta { margin-top: 16px; height: 40px; padding: 0 20px 1px; }
 .pr-inc { padding: 16px 24px 24px; text-align: left; }
