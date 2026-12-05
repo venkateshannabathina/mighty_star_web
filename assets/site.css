@@ -294,8 +294,9 @@ button { font: inherit; }
 /* mascot + wordmark */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .hero-brand { left: 0; top: 0; width: 100%; height: 620px; pointer-events: none; }
-.hero-kid { position: absolute; left: 362px; top: 6px; width: 450px; height: auto; filter: drop-shadow(0 18px 28px #0b2f6a4d); }
-.hero-word { position: absolute; left: 50%; top: 440px; width: 480px; margin: 0; color: #fff; line-height: 0; transform: translateX(-50%); filter: drop-shadow(0 3px 4px #0b2f6a59) drop-shadow(0 8px 24px #0b2f6a4d); }
+/* kid and wordmark share one scale (1 image px = 1 wordmark unit), positioned so the Y sits on the jacket */
+.hero-kid { position: absolute; left: 348px; top: 6px; width: 463px; height: auto; filter: drop-shadow(0 18px 28px #0b2f6a4d); }
+.hero-word { position: absolute; left: 508px; top: 427px; width: 424px; margin: 0; color: #fff; line-height: 0; filter: drop-shadow(0 3px 4px #0b2f6a59) drop-shadow(0 8px 24px #0b2f6a4d); }
 .hero-word svg { display: block; width: 100%; height: auto; overflow: visible; fill: #fff; }
 .nav-brand { display: inline-flex; align-items: center; }
 .nav-word { width: 66px; height: 19.3px; margin-top: 5px; fill: #000; }
@@ -443,7 +444,7 @@ button { font: inherit; }
 .egg .b:nth-of-type(3) { left: 44px; }
 
 /* center */
-.headline-wrap { left: 50%; top: 682px; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 32px; }
+.headline-wrap { left: 50%; top: 652px; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 32px; }
 .head-group { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .headline { color: #000; font-size: 88px; font-weight: 500; line-height: 1.1; letter-spacing: -2.64px; text-align: center; white-space: nowrap; }
 .subtitle { width: 520px; color: #000; font-size: 20px; line-height: 1.5; letter-spacing: -.6px; text-align: center; text-wrap: pretty; }
@@ -1265,8 +1266,8 @@ a.footer-link:active { transform: scale(.97); }
   .hero .subtitle { color: #000; font-weight: 400; }
   .hero .btn-sub { color: #0006; }
   .hero > .hero-brand { position: absolute; left: 0; top: 0; width: 100%; height: 56.25vw; }
-  .hero-kid { left: 50%; top: 1.5vw; width: 36vw; transform: translateX(-64%); }
-  .hero-word { top: 35vw; width: 44vw; }
+  .hero-kid { left: 14.9vw; top: 1vw; width: 43.7vw; }
+  .hero-word { left: 30vw; top: 40.7vw; width: 40vw; }
   .hero > .big-video { order: 2; }
   .headline-wrap { gap: 24px; width: 100%; }
   .headline { font-size: clamp(48px, 13vw, 72px); letter-spacing: -1.8px; }
