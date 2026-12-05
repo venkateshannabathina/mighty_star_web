@@ -817,6 +817,7 @@ button { font: inherit; }
 .who .av svg { width: 24px; height: 24px; }
 .who .name { white-space: nowrap; display: flex; flex-direction: column; gap: 8px; font-size: 16px; line-height: 1; letter-spacing: -.48px; text-transform: lowercase; }
 .who .name .b { color: #00000080; }
+.who .name .nm { text-transform: none; }
 .sig { white-space: nowrap; font-family: var(--hand); font-size: 50px; font-weight: 700; line-height: 1; letter-spacing: -1px; transform: rotate(-5deg); padding-right: 8px; }
 
 /* stickers used around the page */
