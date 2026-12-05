@@ -1194,8 +1194,8 @@ a.footer-link:active { transform: scale(.97); }
 
   .menubar { padding: 0 20px; }
   .menubar-row { gap: 12px; }
-  .menubar .left .menu-items, .status, .time { display: none; }
-  .menubar .left { flex: 0; }
+  .menubar .left .menu-items > :not(.nav-brand), .status, .time { display: none; }
+  .menubar .left .nav-brand { font-size: 17px; }
   .ms-logo { width: 44px; height: 28.4px; }
   .menu-toggle {
     display: inline-flex;
