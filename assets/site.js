@@ -199,36 +199,7 @@
     })(0);
   }
 
-  /* ---------------- pricing toggle ---------------- */
-  var providers = {
-    groq: { note: 'you pay groq directly for api usage', label: 'get a groq key', href: 'https://console.groq.com/keys' },
-    openai: { note: 'you pay openai directly for api usage', label: 'get an openai key', href: 'https://platform.openai.com/api-keys' }
-  };
-  var segPill = $('.pr-seg-pill'), segs = $$('.pr-seg');
-  function placePill(btn) {
-    if (!segPill || !btn) return;
-    segPill.style.left = btn.offsetLeft + 'px';
-    segPill.style.width = btn.offsetWidth + 'px';
-  }
-  segs.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      segs.forEach(function (b) {
-        var on = b === btn;
-        b.classList.toggle('on', on);
-        b.setAttribute('aria-selected', on ? 'true' : 'false');
-      });
-      placePill(btn);
-      var p = providers[btn.getAttribute('data-provider')];
-      $('#pr-note').textContent = p.note;
-      var key = $('#pr-key');
-      key.href = p.href;
-      $('span', key).textContent = p.label;
-    });
-  });
-  placePill($('.pr-seg.on'));
-  window.addEventListener('resize', function () { placePill($('.pr-seg.on')); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
-    placePill($('.pr-seg.on'));
     $$('.feat-pill').forEach(drawBubble);
   });
 

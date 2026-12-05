@@ -26,7 +26,8 @@
 <body>
 
 <!-- yapper links: every download button opens mac.html, which holds the real download link ("#get-yapper").
-     replace "#yapper-changelog", "#yapper-discord", "#yapper-instagram" and "#yapper-x" below with your real links. -->
+     replace "#get-yapper-pro" (the ₹67 pro button in pricing), "#yapper-changelog", "#yapper-discord", "#yapper-instagram"
+     and "#yapper-x" below with your real links. -->
 
 <!-- shared svg symbols -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -393,13 +394,7 @@
       <div class="pr-header reveal rv-late">
         <div class="plabel">pricing</div>
         <h2 class="pr-title">yapper, your way</h2>
-        <p class="pr-sub">a free app. you bring the ai.</p>
-      </div>
-
-      <div class="pr-toggle reveal rv-late" role="tablist" aria-label="ai provider">
-        <span class="pr-seg-pill" aria-hidden="true"><i class="gl"></i></span>
-        <button type="button" role="tab" aria-selected="true" class="pr-seg on" data-provider="groq"><span class="lbl">groq</span></button>
-        <button type="button" role="tab" aria-selected="false" class="pr-seg" data-provider="openai"><span class="lbl">openai</span></button>
+        <p class="pr-sub">start free on your mac. upgrade for a better model.</p>
       </div>
 
       <div class="pr-cards reveal">
@@ -407,10 +402,10 @@
           <div class="pr-card-bar"><span class="dots"><i></i><i></i><i></i></span></div>
           <div class="pr-card-body">
             <div class="pr-card-head"><p class="pr-card-title">free</p></div>
-            <div class="pr-card-tag"><p class="pr-card-tagline">the whole app. no catch.</p><p class="pr-card-subtag">best for everyone</p></div>
+            <div class="pr-card-tag"><p class="pr-card-tagline">runs right on your mac.</p><p class="pr-card-subtag">best for getting started</p></div>
             <div class="pr-divider"></div>
             <div class="pr-price-block">
-              <span class="pr-price">$0</span>
+              <span class="pr-price">₹0</span>
               <p class="pr-price-note">free download, no card needed</p>
               <a class="btn white pr-cta" href="mac.html"><i class="gloss"></i><span>download free</span></a>
             </div>
@@ -418,57 +413,30 @@
             <div class="pr-inc">
               <p class="pr-inc-label">includes</p>
               <div class="pr-inc-row"><svg><use href="#check"/></svg><span>push-to-talk dictation</span></div>
-              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>types right at your cursor</span></div>
               <div class="pr-inc-row"><svg><use href="#check"/></svg><span>works in any app with a text field</span></div>
-              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>groq or openai speech models</span></div>
-              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>simple install, no dev tools</span></div>
+              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>local speech-to-text model</span></div>
             </div>
           </div>
         </div>
 
         <div class="pr-card pro">
-          <div class="pr-badge">you choose</div>
+          <div class="pr-badge">better model</div>
           <div class="pr-card-bar"><span class="dots"><i></i><i></i><i></i></span></div>
           <div class="pr-card-body">
-            <div class="pr-card-head"><p class="pr-card-title">your key</p></div>
-            <div class="pr-card-tag"><p class="pr-card-tagline">bring your own ai.</p><p class="pr-card-subtag">best for full control</p></div>
+            <div class="pr-card-head"><p class="pr-card-title">pro</p></div>
+            <div class="pr-card-tag"><p class="pr-card-tagline">sharper speech to text.</p><p class="pr-card-subtag">best for accuracy</p></div>
             <div class="pr-divider"></div>
             <div class="pr-price-block">
-              <span class="pr-price">$0<span class="pr-save">to us</span></span>
-              <p class="pr-price-note" id="pr-note">you pay groq directly for api usage</p>
-              <a class="btn blue pr-cta" id="pr-key" href="https://console.groq.com/keys"><i class="gloss"></i><span>get a groq key</span></a>
+              <span class="pr-price">₹67</span>
+              <p class="pr-price-note">unlocks the better speech model</p>
+              <a class="btn blue pr-cta" href="#get-yapper-pro"><i class="gloss"></i><span>get pro</span></a>
             </div>
             <div class="pr-divider"></div>
             <div class="pr-inc">
               <p class="pr-inc-label">everything in free, plus</p>
-              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>works with groq or openai</span></div>
-              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>verified with your provider once</span></div>
-              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>saved in your mac's keychain</span></div>
-              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>audio sent only to your provider</span></div>
-              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>you control the bill</span></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="pr-card bold">
-          <div class="pr-card-bar"><span class="dots"><i></i><i></i><i></i></span></div>
-          <div class="pr-card-body">
-            <div class="pr-card-head"><p class="pr-card-title">community</p></div>
-            <div class="pr-card-tag"><p class="pr-card-tagline">build it with us.</p><p class="pr-card-subtag">best for early fans</p></div>
-            <div class="pr-divider"></div>
-            <div class="pr-price-block">
-              <span class="pr-price">$0</span>
-              <p class="pr-price-note">free to join, always</p>
-              <a class="btn white pr-cta" href="#yapper-discord"><i class="gloss"></i><span>join discord</span></a>
-            </div>
-            <div class="pr-divider"></div>
-            <div class="pr-inc">
-              <p class="pr-inc-label">everything in free, plus</p>
-              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>share feedback and ideas</span></div>
-              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>report bugs</span></div>
-              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>release notes on github</span></div>
-              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>updates on x and instagram</span></div>
-              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>say hi to other users</span></div>
+              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>a better speech-to-text model</span></div>
+              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>more accurate text</span></div>
+              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>fewer fixes after you talk</span></div>
             </div>
           </div>
         </div>
