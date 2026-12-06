@@ -1,0 +1,22 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Yapper</title>
+        <item>
+            <title>0.6</title>
+            <pubDate>Sun, 06 Dec 2026 10:53:38 +0530</pubDate>
+            <sparkle:version>9</sparkle:version>
+            <sparkle:shortVersionString>0.6</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<h2>Yapper 0.6</h2>
+<ul>
+  <li>Sign in once with your Yapper account; Settings → Account shows who's signed in.</li>
+  <li>Setup runs once. If a permission gets switched off later, a small banner says what stopped working.</li>
+  <li>Yapper now updates itself.</li>
+</ul>
+]]></description>
+            <enclosure url="https://www.mightystar.org/downloads/Yapper-0.6.dmg" length="11723354" type="application/octet-stream" sparkle:edSignature="U26VRGRGh7QYq1AMcOliDgsuXlHfctH7Sr8xfNvY5TRS9m8MhwWD9xeU56Yqwu4ukjxjeFVDSinZYO5Cy+IfCg=="/>
+        </item>
+    </channel>
+</rss>
