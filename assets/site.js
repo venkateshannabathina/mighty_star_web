@@ -33,6 +33,20 @@
     }
   }
 
+  /* ---------------- feature demo videos ---------------- */
+  // reduced motion: no autoplay, show the poster. otherwise only play while on screen.
+  $$('.feat-video').forEach(function (v) {
+    v.muted = true;
+    if (reduce) { v.removeAttribute('autoplay'); v.pause(); v.load(); return; }
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { var vp = v.play(); if (vp && vp.catch) vp.catch(function () {}); }
+        else v.pause();
+      });
+    }, { threshold: .2 }).observe(v);
+  });
+
   /* ---------------- mobile menu ---------------- */
   var toggle = $('.menu-toggle'), nav = $('#mobile-nav');
   if (toggle && nav) {
