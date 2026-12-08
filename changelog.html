@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>changelog · yapper</title>
+  <meta name="description" content="what's new in yapper, voice dictation for your mac.">
+  <meta name="theme-color" content="#f5f5f5">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%235b3f9e'/%3E%3Cpath d='M20 14h24a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H30l-9 7 1.6-7.4A8 8 0 0 1 12 34V22a8 8 0 0 1 8-8z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&family=Caveat:wght@700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <script>
+    document.documentElement.classList.add('js');
+    (function () {
+      var fit = function () {
+        var w = document.documentElement.clientWidth || window.innerWidth;
+        document.documentElement.style.setProperty('--z', w >= 1024 ? (w / 1440) : 1);
+      };
+      fit();
+      window.addEventListener('resize', fit);
+    })();
+  </script>
+</head>
+<body>
+
+<!-- yapper links: every download button opens mac.html, which holds the real download link (downloads/Yapper-<version>.dmg).
+     replace "#yapper-discord", "#yapper-instagram" and "#yapper-x" below with your real links. -->
+
+<!-- shared svg symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="fold-back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb0ee"/><stop offset="1" stop-color="#2f97e0"/></linearGradient>
+    <linearGradient id="fold-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ed8fd"/><stop offset="1" stop-color="#5fc0f6"/></linearGradient>
+    <linearGradient id="bub-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6e6ff"/><stop offset=".42" stop-color="#9ec5ff"/><stop offset="1" stop-color="#d2f1f7"/></linearGradient>
+    <linearGradient id="bub-orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9d6"/><stop offset=".42" stop-color="#ffc999"/><stop offset="1" stop-color="#ffe9d6"/></linearGradient>
+    <linearGradient id="bub-teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6fffb"/><stop offset=".42" stop-color="#00c8b3"/><stop offset="1" stop-color="#d6fffb"/></linearGradient>
+    <linearGradient id="trash-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfd3d8"/><stop offset=".5" stop-color="#f4f6f8"/><stop offset="1" stop-color="#c3c7cc"/></linearGradient>
+    <symbol id="folder" viewBox="0 0 72 56">
+      <path d="M4 7a5 5 0 0 1 5-5h17.5c1.9 0 3.1.7 4.3 2.1L34 8h29a5 5 0 0 1 5 5v36a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" fill="url(#fold-back)"/>
+      <path d="M2 18a5 5 0 0 1 5-5h58a5 5 0 0 1 5 5v31a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill="url(#fold-front)"/>
+      <path d="M2 18a5 5 0 0 1 5-5h58a5 5 0 0 1 5 5v1.4H2z" fill="#fff" opacity=".38"/>
+      <path d="M2 49v.2a5 5 0 0 0 5 5h58a5 5 0 0 0 5-5V49z" fill="#1f7fc4" opacity=".25"/>
+    </symbol>
+    <radialGradient id="sf-disk" cx=".4" cy=".36" r=".72"><stop offset="0" stop-color="#9a6531"/><stop offset=".55" stop-color="#5c3416"/><stop offset="1" stop-color="#3a1d09"/></radialGradient>
+    <linearGradient id="sf-petal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe14d"/><stop offset="1" stop-color="#f7b200"/></linearGradient>
+    <g id="sf-head">
+      <g fill="#e99a00"><path d="M32 2.5C36.4 8 36.8 14.6 32 21.5C27.2 14.6 27.6 8 32 2.5Z" transform="rotate(22.5 32 32)"/><path d="M32 2.5C36.4 8 36.8 14.6 32 21.5C27.2 14.6 27.6 8 32 2.5Z" transform="rotate(67.5 32 32)"/><path d="M32 2.5C36.4 8 36.8 14.6 32 21.5C27.2 14.6 27.6 8 32 2.5Z" transform="rotate(112.5 32 32)"/><path d="M32 2.5C36.4 8 36.8 14.6 32 21.5C27.2 14.6 27.6 8 32 2.5Z" transform="rotate(157.5 32 32)"/><path d="M32 2.5C36.4 8 36.8 14.6 32 21.5C27.2 14.6 27.6 8 32 2.5Z" transform="rotate(202.5 32 32)"/><path d="M32 2.5C36.4 8 36.8 14.6 32 21.5C27.2 14.6 27.6 8 32 2.5Z" transform="rotate(247.5 32 32)"/><path d="M32 2.5C36.4 8 36.8 14.6 32 21.5C27.2 14.6 27.6 8 32 2.5Z" transform="rotate(292.5 32 32)"/><path d="M32 2.5C36.4 8 36.8 14.6 32 21.5C27.2 14.6 27.6 8 32 2.5Z" transform="rotate(337.5 32 32)"/></g>
+      <g fill="url(#sf-petal)"><path d="M32 2.5C36.4 8 36.8 14.6 32 21.5C27.2 14.6 27.6 8 32 2.5Z" transform="rotate(0 32 32)"/><path d="M32 2.5C36.4 8 36.8 14.6 32 21.5C27.2 14.6 27.6 8 32 2.5Z" transform="rotate(45 32 32)"/><path d="M32 2.5C36.4 8 36.8 14.6 32 21.5C27.2 14.6 27.6 8 32 2.5Z" transform="rotate(90 32 32)"/><path d="M32 2.5C36.4 8 36.8 14.6 32 21.5C27.2 14.6 27.6 8 32 2.5Z" transform="rotate(135 32 32)"/><path d="M32 2.5C36.4 8 36.8 14.6 32 21.5C27.2 14.6 27.6 8 32 2.5Z" transform="rotate(180 32 32)"/><path d="M32 2.5C36.4 8 36.8 14.6 32 21.5C27.2 14.6 27.6 8 32 2.5Z" transform="rotate(225 32 32)"/><path d="M32 2.5C36.4 8 36.8 14.6 32 21.5C27.2 14.6 27.6 8 32 2.5Z" transform="rotate(270 32 32)"/><path d="M32 2.5C36.4 8 36.8 14.6 32 21.5C27.2 14.6 27.6 8 32 2.5Z" transform="rotate(315 32 32)"/></g>
+      <circle cx="32" cy="32" r="11.5" fill="url(#sf-disk)"/>
+      <circle cx="32" cy="32" r="7.8" fill="none" stroke="#2a1405" stroke-opacity=".4" stroke-width="1.3" stroke-dasharray="1.1 1.7"/>
+      <ellipse cx="28.6" cy="28" rx="3.2" ry="2.2" fill="#fff" opacity=".16"/>
+    </g>
+    <symbol id="sunflower0" viewBox="0 0 64 64"><use href="#sf-head" transform="rotate(0 32 32)"/></symbol>
+    <symbol id="sunflower1" viewBox="0 0 64 64"><use href="#sf-head" transform="rotate(15 32 32)"/></symbol>
+    <symbol id="sunflower2" viewBox="0 0 64 64"><use href="#sf-head" transform="rotate(30 32 32)"/></symbol>
+    <symbol id="wordmark-yapper" viewBox="0 0 424 124"><path d="M83.375 0L54.25 52.1875V90H29.4375V53.5625L0 0H25.3125L44.875 45.25L65.875 0H83.375ZM144.25 90H128.406V83.5312C126.531 86.0938 124.266 88 121.609 89.25C118.984 90.4688 116.094 91.0781 112.938 91.0781C108.812 91.0781 105.125 90.3438 101.875 88.875C98.625 87.4062 95.875 85.4062 93.625 82.875C91.375 80.3125 89.6562 77.3125 88.4688 73.875C87.2812 70.4375 86.6875 66.75 86.6875 62.8125C86.6875 58.875 87.2812 55.1875 88.4688 51.75C89.6562 48.3125 91.375 45.3281 93.625 42.7969C95.875 40.2344 98.625 38.2188 101.875 36.75C105.125 35.2812 108.812 34.5469 112.938 34.5469C115.031 34.5469 117.016 34.8594 118.891 35.4844C120.797 36.1094 122.531 37 124.094 38.1562C125.688 39.2812 127.078 40.6562 128.266 42.2812C129.484 43.875 130.438 45.6562 131.125 47.625L138.156 35.8594H144.25V90ZM128.312 62.8125C128.312 61.4062 128.234 59.9219 128.078 58.3594C127.953 56.7969 127.719 55.25 127.375 53.7188C127.031 52.1875 126.547 50.7344 125.922 49.3594C125.328 47.9531 124.547 46.7188 123.578 45.6562C122.641 44.5625 121.5 43.7031 120.156 43.0781C118.812 42.4531 117.25 42.1406 115.469 42.1406C113.688 42.1406 112.141 42.4688 110.828 43.125C109.516 43.75 108.391 44.6094 107.453 45.7031C106.516 46.7656 105.734 48 105.109 49.4062C104.516 50.8125 104.047 52.2812 103.703 53.8125C103.359 55.3438 103.109 56.8906 102.953 58.4531C102.828 59.9844 102.766 61.4375 102.766 62.8125C102.766 64.1875 102.828 65.6562 102.953 67.2188C103.109 68.7812 103.359 70.3281 103.703 71.8594C104.047 73.3906 104.516 74.8594 105.109 76.2656C105.734 77.6719 106.516 78.9219 107.453 80.0156C108.391 81.0781 109.516 81.9375 110.828 82.5938C112.141 83.2188 113.688 83.5312 115.469 83.5312C117.094 83.5312 118.531 83.2031 119.781 82.5469C121.062 81.8594 122.172 80.9531 123.109 79.8281C124.078 78.7031 124.891 77.4219 125.547 75.9844C126.203 74.5469 126.734 73.0625 127.141 71.5312C127.547 70 127.844 68.4844 128.031 66.9844C128.219 65.4531 128.312 64.0625 128.312 62.8125ZM236.469 53.75C236.469 59 235.677 63.9167 234.094 68.5C232.51 73.0833 230.219 77.0833 227.219 80.5C224.219 83.875 220.552 86.5417 216.219 88.5C211.885 90.4583 206.969 91.4375 201.469 91.4375C197.26 91.4375 193.385 90.625 189.844 89C186.344 87.3333 183.344 84.7917 180.844 81.375V123.312H159.719V17.8125H167.844L177.219 33.5C178.135 30.875 179.385 28.5 180.969 26.375C182.594 24.2083 184.448 22.375 186.531 20.875C188.656 19.3333 190.969 18.1458 193.469 17.3125C196.01 16.4792 198.677 16.0625 201.469 16.0625C206.969 16.0625 211.885 17.0417 216.219 19C220.552 20.9583 224.219 23.6458 227.219 27.0625C230.219 30.4375 232.51 34.4167 234.094 39C235.677 43.5833 236.469 48.5 236.469 53.75ZM215.031 53.75C215.031 51.9167 214.927 49.9792 214.719 47.9375C214.552 45.8542 214.24 43.7917 213.781 41.75C213.323 39.7083 212.677 37.75 211.844 35.875C211.052 34 210.031 32.3542 208.781 30.9375C207.531 29.4792 206.01 28.3333 204.219 27.5C202.469 26.625 200.427 26.1875 198.094 26.1875C195.677 26.1875 193.573 26.6042 191.781 27.4375C190.031 28.2708 188.51 29.4167 187.219 30.875C185.969 32.2917 184.927 33.9375 184.094 35.8125C183.302 37.6458 182.677 39.5833 182.219 41.625C181.76 43.6667 181.427 45.7292 181.219 47.8125C181.052 49.8958 180.969 51.875 180.969 53.75C180.969 55.4167 181.094 57.2708 181.344 59.3125C181.594 61.3125 181.99 63.3333 182.531 65.375C183.073 67.4167 183.781 69.3958 184.656 71.3125C185.531 73.2292 186.594 74.9375 187.844 76.4375C189.135 77.9375 190.615 79.1458 192.281 80.0625C193.99 80.9375 195.927 81.375 198.094 81.375C200.469 81.375 202.531 80.9583 204.281 80.125C206.031 79.25 207.531 78.1042 208.781 76.6875C210.031 75.2292 211.052 73.5625 211.844 71.6875C212.677 69.8125 213.323 67.8542 213.781 65.8125C214.24 63.7708 214.552 61.7083 214.719 59.625C214.927 57.5417 215.031 55.5833 215.031 53.75ZM305.453 62.8125C305.453 66.75 304.859 70.4375 303.672 73.875C302.484 77.3125 300.766 80.3125 298.516 82.875C296.266 85.4062 293.516 87.4062 290.266 88.875C287.016 90.3438 283.328 91.0781 279.203 91.0781C276.047 91.0781 273.141 90.4688 270.484 89.25C267.859 88 265.609 86.0938 263.734 83.5312V114.984H247.891V35.8594H253.984L261.016 47.625C261.703 45.6562 262.641 43.875 263.828 42.2812C265.047 40.6562 266.438 39.2812 268 38.1562C269.594 37 271.328 36.1094 273.203 35.4844C275.109 34.8594 277.109 34.5469 279.203 34.5469C283.328 34.5469 287.016 35.2812 290.266 36.75C293.516 38.2188 296.266 40.2344 298.516 42.7969C300.766 45.3281 302.484 48.3125 303.672 51.75C304.859 55.1875 305.453 58.875 305.453 62.8125ZM289.375 62.8125C289.375 61.4375 289.297 59.9844 289.141 58.4531C289.016 56.8906 288.781 55.3438 288.438 53.8125C288.094 52.2812 287.609 50.8125 286.984 49.4062C286.391 48 285.625 46.7656 284.688 45.7031C283.75 44.6094 282.609 43.75 281.266 43.125C279.953 42.4688 278.422 42.1406 276.672 42.1406C274.859 42.1406 273.281 42.4531 271.938 43.0781C270.625 43.7031 269.484 44.5625 268.516 45.6562C267.578 46.7188 266.797 47.9531 266.172 49.3594C265.578 50.7344 265.109 52.1875 264.766 53.7188C264.422 55.25 264.172 56.7969 264.016 58.3594C263.891 59.9219 263.828 61.4062 263.828 62.8125C263.828 64.0625 263.922 65.4531 264.109 66.9844C264.297 68.4844 264.594 70 265 71.5312C265.406 73.0625 265.938 74.5469 266.594 75.9844C267.25 77.4219 268.047 78.7031 268.984 79.8281C269.953 80.9531 271.062 81.8594 272.312 82.5469C273.594 83.2031 275.047 83.5312 276.672 83.5312C278.453 83.5312 280 83.2188 281.312 82.5938C282.625 81.9375 283.75 81.0781 284.688 80.0156C285.625 78.9219 286.391 77.6719 286.984 76.2656C287.609 74.8594 288.094 73.3906 288.438 71.8594C288.781 70.3281 289.016 68.7812 289.141 67.2188C289.297 65.6562 289.375 64.1875 289.375 62.8125ZM328.703 64.3125C330.641 64.75 332.578 65.0938 334.516 65.3438C336.453 65.5938 338.406 65.7188 340.375 65.7188C342.438 65.7188 344.344 65.5312 346.094 65.1562C347.875 64.75 349.406 64.0938 350.688 63.1875C352 62.25 353.031 61.0156 353.781 59.4844C354.531 57.9531 354.906 56.0469 354.906 53.7656C354.906 51.9219 354.656 50.2344 354.156 48.7031C353.656 47.1719 352.906 45.8594 351.906 44.7656C350.938 43.6719 349.734 42.8281 348.297 42.2344C346.859 41.6094 345.188 41.2969 343.281 41.2969C341.5 41.2969 339.891 41.625 338.453 42.2812C337.047 42.9375 335.797 43.8281 334.703 44.9531C333.641 46.0469 332.719 47.3281 331.938 48.7969C331.188 50.2656 330.562 51.7969 330.062 53.3906C329.562 54.9844 329.203 56.5938 328.984 58.2188C328.766 59.8438 328.656 61.375 328.656 62.8125C328.656 63.0625 328.656 63.3125 328.656 63.5625C328.656 63.8125 328.672 64.0625 328.703 64.3125ZM367.75 53.625C367.75 55.8438 367.391 57.8281 366.672 59.5781C365.953 61.2969 364.969 62.8125 363.719 64.125C362.5 65.4375 361.078 66.5469 359.453 67.4531C357.828 68.3594 356.094 69.1094 354.25 69.7031C352.406 70.2656 350.5 70.6719 348.531 70.9219C346.594 71.1719 344.703 71.2969 342.859 71.2969C340.516 71.2969 338.203 71.1406 335.922 70.8281C333.641 70.4844 331.391 69.9531 329.172 69.2344C329.516 71.2969 330.062 73.2656 330.812 75.1406C331.562 76.9844 332.562 78.6094 333.812 80.0156C335.062 81.3906 336.594 82.4844 338.406 83.2969C340.25 84.1094 342.422 84.5156 344.922 84.5156C346.578 84.5156 348.156 84.2656 349.656 83.7656C351.156 83.2656 352.531 82.5625 353.781 81.6562C355.031 80.75 356.125 79.6719 357.062 78.4219C358.031 77.1719 358.812 75.7812 359.406 74.25L366.25 76.7812C365.219 79.25 363.797 81.3906 361.984 83.2031C360.203 84.9844 358.172 86.4688 355.891 87.6562C353.641 88.8125 351.234 89.6719 348.672 90.2344C346.141 90.7969 343.625 91.0781 341.125 91.0781C337 91.0781 333.188 90.3906 329.688 89.0156C326.188 87.6094 323.172 85.6562 320.641 83.1562C318.109 80.6562 316.125 77.6719 314.688 74.2031C313.25 70.7344 312.531 66.9375 312.531 62.8125C312.531 58.6875 313.25 54.8906 314.688 51.4219C316.125 47.9531 318.109 44.9688 320.641 42.4688C323.172 39.9688 326.188 38.0312 329.688 36.6562C333.188 35.25 337 34.5469 341.125 34.5469C343.125 34.5469 345.172 34.6875 347.266 34.9688C349.359 35.25 351.391 35.7031 353.359 36.3281C355.328 36.9219 357.188 37.7031 358.938 38.6719C360.688 39.6406 362.203 40.8438 363.484 42.2812C364.797 43.6875 365.828 45.3281 366.578 47.2031C367.359 49.0781 367.75 51.2188 367.75 53.625ZM423.672 40.6406L414.766 55.4062C414.391 54.1562 413.906 52.75 413.312 51.1875C412.719 49.625 411.984 48.1719 411.109 46.8281C410.234 45.4531 409.188 44.3125 407.969 43.4062C406.75 42.4688 405.344 42 403.75 42C402.281 42 401 42.375 399.906 43.125C398.844 43.875 397.938 44.8594 397.188 46.0781C396.438 47.2656 395.812 48.625 395.312 50.1562C394.844 51.6562 394.469 53.1875 394.188 54.75C393.938 56.2812 393.766 57.7656 393.672 59.2031C393.578 60.6094 393.531 61.8281 393.531 62.8594V90H377.641V35.8594H383.734L390.156 48.4688C391.031 46.4375 392.031 44.5781 393.156 42.8906C394.281 41.1719 395.578 39.7031 397.047 38.4844C398.516 37.2344 400.172 36.2656 402.016 35.5781C403.891 34.8906 406 34.5469 408.344 34.5469C409.562 34.5469 410.922 34.6562 412.422 34.875C413.922 35.0625 415.391 35.4062 416.828 35.9062C418.266 36.375 419.594 37 420.812 37.7812C422.031 38.5625 422.984 39.5156 423.672 40.6406Z"/></symbol>
+    <symbol id="mark" viewBox="0 0 48 48">
+      <path d="M12 7h24a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H22l-9 7 1.6-7.4A8 8 0 0 1 4 27V15a8 8 0 0 1 8-8z"/>
+    </symbol>
+    <symbol id="check" viewBox="0 0 16 16">
+      <circle cx="8" cy="8" r="8" fill="#000"/>
+      <path d="M4.6 8.3l2.2 2.2 4.6-4.8" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="winx" viewBox="0 0 8 8"><path d="M1 1l6 6M7 1L1 7" stroke="#000" stroke-width="1.3" stroke-linecap="round"/></symbol>
+    <symbol id="plus" viewBox="0 0 20 20"><path d="M10 3.5v13M3.5 10h13" stroke="#000" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="person-add" viewBox="0 0 20 20"><circle cx="8" cy="6.5" r="3.2" fill="currentColor"/><path d="M2 16.2c.4-3.2 2.9-5 6-5s5.6 1.8 6 5z" fill="currentColor"/><path d="M15.5 6.5v5M13 9h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="dl" viewBox="0 0 20 20"><path d="M10 3v9.5M6 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 15.5h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="book" viewBox="0 0 20 20"><path d="M3.5 4.2c2.4-.7 4.6-.5 6.5 1v11c-1.9-1.5-4.1-1.7-6.5-1zM16.5 4.2c-2.4-.7-4.6-.5-6.5 1v11c1.9-1.5 4.1-1.7 6.5-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ======================= menubar ======================= -->
+<header class="menubar">
+  <div class="menubar-row">
+    <div class="left">
+      <nav class="menu-items" aria-label="main">
+        <a class="nav-brand" href="index.html" aria-label="yapper home"><svg class="nav-word" viewBox="0 0 424 124" aria-hidden="true"><use href="#wordmark-yapper"/></svg></a>
+        <a href="index.html#features">features</a>
+        <a href="index.html#pricing">pricing</a>
+        <a href="trust.html">trust</a>
+        <span class="nav-active">changelog</span>
+      </nav>
+    </div>
+
+    <div class="right">
+      <div class="status">
+        <span class="status-item">
+          <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.2l1.6-1.9a2.3 2.3 0 0 0-3.2 0zM3.7 8.6l1.2 1.4a4.6 4.6 0 0 1 6.2 0l1.2-1.4a6.4 6.4 0 0 0-8.6 0zM1 5.4l1.2 1.4a8.6 8.6 0 0 1 11.6 0L15 5.4a10.4 10.4 0 0 0-14 0z" fill="currentColor"/></svg>
+          <span class="status-pop" aria-hidden="true"><span class="status-pill"><i class="gl"></i><span class="status-pill-main"><svg viewBox="0 0 16 16"><path d="M8 13.2l1.6-1.9a2.3 2.3 0 0 0-3.2 0zM3.7 8.6l1.2 1.4a4.6 4.6 0 0 1 6.2 0l1.2-1.4a6.4 6.4 0 0 0-8.6 0zM1 5.4l1.2 1.4a8.6 8.6 0 0 1 11.6 0L15 5.4a10.4 10.4 0 0 0-14 0z" fill="currentColor"/></svg><span class="status-name">home wi-fi</span></span><svg class="status-end" viewBox="0 0 12 12"><path d="M2.5 6.3l2.3 2.2 4.7-5" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        </span>
+        <span class="status-item">
+          <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 9.5V8a5 5 0 0 1 10 0v1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="9" width="3" height="5" rx="1.2" fill="currentColor"/><rect x="11" y="9" width="3" height="5" rx="1.2" fill="currentColor"/></svg>
+          <span class="status-pop" aria-hidden="true"><span class="status-pill"><i class="gl"></i><span class="status-pill-main"><svg viewBox="0 0 16 16"><path d="M3 9.5V8a5 5 0 0 1 10 0v1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="9" width="3" height="5" rx="1.2" fill="currentColor"/><rect x="11" y="9" width="3" height="5" rx="1.2" fill="currentColor"/></svg><span class="status-name">lofi for focus</span><span class="eq"><i></i><i></i><i></i><i></i><i></i></span></span></span></span>
+        </span>
+        <span class="status-item">
+          <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.8l7 6.2L8 14V2l3.5 3L4.5 11.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+          <span class="status-pop" aria-hidden="true"><span class="status-pill"><i class="gl"></i><span class="status-pill-main"><svg viewBox="0 0 16 16"><path d="M3 9.5V8a5 5 0 0 1 10 0v1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="9" width="3" height="5" rx="1.2" fill="currentColor"/><rect x="11" y="9" width="3" height="5" rx="1.2" fill="currentColor"/></svg><span class="status-name">my airpods</span></span><svg class="status-end" viewBox="0 0 12 12"><path d="M2.5 6.3l2.3 2.2 4.7-5" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+        </span>
+        <svg class="battery" viewBox="0 0 24 14" aria-hidden="true"><rect x=".75" y=".75" width="20" height="12.5" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="2.6" y="2.6" width="13" height="8.8" rx="2" fill="currentColor"/><path d="M22.4 5v4c.8-.3 1.1-1 1.1-2s-.3-1.7-1.1-2z" fill="currentColor"/></svg>
+      </div>
+      <span class="time" id="clock">9:41 AM</span>
+      <a class="get-ms" href="mac.html"><b>get yapper</b></a>
+      <button class="menu-toggle" type="button" aria-label="menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="1" y="2" width="16" height="6" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12.5" cy="5" r="1.8" fill="currentColor"/><rect x="1" y="10" width="16" height="6" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="5.5" cy="13" r="1.8" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobile-nav" aria-label="mobile">
+  <a href="index.html#features">features</a>
+  <a href="index.html#pricing">pricing</a>
+  <a href="trust.html">trust</a>
+  <a href="changelog.html">changelog</a>
+  <a class="cta" href="mac.html">download for mac</a>
+</nav>
+
+<main class="stage" id="top">
+
+  <!-- ======================= changelog ======================= -->
+  <section class="cl">
+    <div class="page-head">
+      <div class="plabel reveal">changelog</div>
+      <h1 class="ptitle reveal rv-late">what's new</h1>
+      <p class="cl-sub reveal rv-late2">every yapper update, newest first.</p>
+    </div>
+
+    <div class="cl-list">
+
+      <article class="cl-entry reveal" id="v0-6">
+        <div class="cl-aside">
+          <span class="cl-ver"><small>mac</small>0.6</span>
+          <time class="cl-date" datetime="2026-12-06">dec 6, 2026</time>
+        </div>
+        <div class="cl-body">
+          <h2 class="cl-title">sign in once, setup that sticks, and a yapper that updates itself</h2>
+          <p class="cl-intro">0.6 is all about getting out of your way. you sign in once, setup only runs once, and yapper now keeps itself up to date. the rest stays the same: hold fn, talk, let go, and your words land right where your cursor is.</p>
+
+          <figure class="cl-media">
+            <div class="feat-desktop"><div class="wall meadow"></div>
+              <div class="feat-fig">
+                <div class="bar"><span class="dots"><i></i><i></i><i></i></span><div class="t">yapper 0.6</div></div>
+                <div class="canvas">
+                  <video class="feat-video" src="assets/media/hold-fn.mp4" poster="assets/media/hold-fn-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+                </div>
+              </div>
+            </div>
+          </figure>
+
+          <section class="cl-sec">
+            <h3 class="cl-sec-h">what's new</h3>
+            <ul class="cl-items">
+              <li><b>sign in once:</b> sign in with your yapper account one time and you're done. settings → account shows who's signed in.</li>
+              <li><b>setup runs once:</b> you give yapper microphone and accessibility access during setup, and that's it. if one of them gets switched off later, a small banner tells you what stopped working.</li>
+              <li><b>yapper updates itself:</b> new versions come to you inside the app, so there's no coming back here to download them.</li>
+            </ul>
+          </section>
+
+          <section class="cl-sec">
+            <h3 class="cl-sec-h">good to know</h3>
+            <ul class="cl-items">
+              <li><b>your voice stays on your mac:</b> on free and pro, a speech model on your mac turns your audio into text. it never leaves your mac, and there's no api key to set up.</li>
+              <li><b>free or pro:</b> free uses a local speech model and costs nothing. pro is ₹67 a month for a better speech model that also runs on your mac.</li>
+              <li><b>what you need:</b> a mac with apple silicon (m1 or later), macos 14 or later, and a microphone.</li>
+            </ul>
+          </section>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="cl-end">that's everything so far. more soon.</p>
+  </section>
+
+  <!-- ======================= footer ======================= -->
+  <footer class="footer" id="footer">
+    <svg class="footer-decor" viewBox="0 0 51 51" style="left:28px;top:440px;width:58px;height:58px" aria-hidden="true">
+      <path d="M10 13h31l-2.6 33.2A3 3 0 0 1 35.4 49H15.6a3 3 0 0 1-3-2.8z" fill="url(#trash-g)" stroke="#0000002e"/>
+      <path d="M17 17l1.2 28M25.5 17v28M34 17l-1.2 28" stroke="#0000001f" stroke-width="1.6"/>
+      <rect x="8" y="8" width="35" height="6" rx="2" fill="#e9ecef" stroke="#0000002e"/>
+      <circle cx="19" cy="9" r="4" fill="#ff6fa3"/><circle cx="27" cy="7" r="4" fill="#ffd84a"/><circle cx="33" cy="10" r="3.5" fill="#7cbcff"/>
+    </svg>
+    <svg class="footer-decor" style="left:1295px;top:420px;width:70px;height:56px" aria-hidden="true"><use href="#folder"/></svg>
+
+    <div class="footer-links">
+      <div class="footer-col">
+        <p class="footer-head">product</p>
+        <a class="footer-link" href="index.html#features">features</a>
+        <a class="footer-link" href="index.html#pricing">pricing</a>
+        <a class="footer-link" href="mac.html">for mac</a>
+        <a class="footer-link" href="install.html">install guide</a>
+      </div>
+      <div class="footer-col">
+        <p class="footer-head">resources</p>
+        <a class="footer-link" href="changelog.html">release notes</a>
+        <span class="footer-link">privacy policy</span>
+        <span class="footer-link">terms of use</span>
+        <a class="footer-link" href="#yapper-discord">support</a>
+      </div>
+      <div class="footer-col">
+        <p class="footer-head">connect</p>
+        <a class="footer-link" href="#yapper-instagram">instagram</a>
+        <a class="footer-link" href="#yapper-x">x (twitter)</a>
+        <a class="footer-link" href="#yapper-discord">discord</a>
+      </div>
+      <div class="footer-col">
+        <p class="footer-head">disclaimer</p>
+        <p class="footer-disc">*on free and pro, yapper turns your audio into text on your mac. it never leaves your mac*</p>
+      </div>
+    </div>
+
+    <div class="footer-mark" aria-label="yapper"><svg id="wordmark" role="img" aria-label="yapper"></svg></div>
+    <p class="footer-copy">© yapper 2026</p>
+  </footer>
+
+</main>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
