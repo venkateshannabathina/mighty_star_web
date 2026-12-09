@@ -3,6 +3,26 @@
     <channel>
         <title>Yapper</title>
         <item>
+            <title>0.7.1</title>
+            <pubDate>Wed, 09 Dec 2026 15:00:56 +0530</pubDate>
+            <sparkle:version>11</sparkle:version>
+            <sparkle:shortVersionString>0.7.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<h2>Yapper 0.7.1</h2>
+<ul>
+  <li><b>New app icon:</b> the white hand logo.</li>
+  <li>No more tinted strip under the toolbar on macOS 26.</li>
+  <li>macOS no longer asks for your password after each update just so Yapper can read its own sign-in. Sign in once more after updating.</li>
+</ul>
+]]></description>
+            <enclosure url="https://www.mightystar.org/downloads/Yapper-0.7.1.dmg" length="11327267" type="application/octet-stream" sparkle:edSignature="vwOeEu/Gk8YpHXfcqvUeFvwI/mPiIq35gPV+JebMHgP9qxxDeOo9aM7xYNVOWIK1xbe0RCisiNquUl36fUglBg=="/>
+            <sparkle:deltas>
+                <enclosure url="https://www.mightystar.org/downloads/Yapper11-10.delta" sparkle:deltaFrom="10" length="519758" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976336" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="0XBvtfZ/pJ0klB9KPmGaKNXBoMkDzx+R2Q+3B6u4f5ib2a2YBOEx1FaSAw3M2ln80HDFWCEqNJzRXFxt7UVQAg=="/>
+                <enclosure url="https://www.mightystar.org/downloads/Yapper11-9.delta" sparkle:deltaFrom="9" length="776170" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976336" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="Hf6cgPPQxL/nUe0f7wm11ruQLh0Y9BONndDADokzZzsadKMVd/R2iZjOB/Ie8DsiM9jO8RK1r92s+FIAQnfLDw=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>0.7</title>
             <pubDate>Tue, 08 Dec 2026 14:56:33 +0530</pubDate>
             <sparkle:version>10</sparkle:version>
