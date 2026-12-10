@@ -3,6 +3,27 @@
     <channel>
         <title>Yapper</title>
         <item>
+            <title>0.8</title>
+            <pubDate>Thu, 10 Dec 2026 22:39:17 +0530</pubDate>
+            <sparkle:version>12</sparkle:version>
+            <sparkle:shortVersionString>0.8</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<h2>Yapper 0.8</h2>
+<ul>
+  <li><b>A new welcome.</b> Signing in and setting up are one short tour: sign in from your browser, allow four permissions, test your microphone, and try each way to talk.</li>
+  <li><b>Practise for real.</b> Hold Fn and say a prompt into a practice box; for a long one, double-tap Fn for Hands-free. Your own words appear, and Yapper shows how fast you talk.</li>
+  <li>Signing in comes back to the right Yapper, even with two copies installed, and a sign-in link no longer makes Yapper quit unexpectedly.</li>
+</ul>
+]]></description>
+            <enclosure url="https://www.mightystar.org/downloads/Yapper-0.8.dmg" length="8598478" type="application/octet-stream" sparkle:edSignature="eJ9aZ8gaYRWt1m0xwNuF9RomgJktg9tpeTM9DG9E3cQDODXG1EcQVlS9Njjzi5m/jA++vLvZwddYrwEcD1a/Bg=="/>
+            <sparkle:deltas>
+                <enclosure url="https://www.mightystar.org/downloads/Yapper12-11.delta" sparkle:deltaFrom="11" length="5874994" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976336" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="JcRHgjx6eh4dhv8ATtPy9ISsYDRiARP0eDjEkGWr7xgMMo1RTqH8kK8rqA2gbHgrL5i4rvBzENxFeuPaBCnECg=="/>
+                <enclosure url="https://www.mightystar.org/downloads/Yapper12-10.delta" sparkle:deltaFrom="10" length="6231258" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976336" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="bI7cUs5ly0sdpeP1CVOOAFwjHSQTCuEG1U5LJEJ2QbF3mPB5erVLKvA4j4rYqDWDP4eSB6ujT28pFvCxLAADAg=="/>
+                <enclosure url="https://www.mightystar.org/downloads/Yapper12-9.delta" sparkle:deltaFrom="9" length="6449522" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976336" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="8A7EC9gZVI4gCqeQPI4OU5GLuar0kxLJEqVcqxClwCgyK8ehEiUeGGqruaeny+PwQnUuvrA9/UTtTb6BAyhsBw=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>0.7.1</title>
             <pubDate>Wed, 09 Dec 2026 15:00:56 +0530</pubDate>
             <sparkle:version>11</sparkle:version>
@@ -44,22 +65,6 @@
             <sparkle:deltas>
                 <enclosure url="https://www.mightystar.org/downloads/Yapper10-9.delta" sparkle:deltaFrom="9" length="415878" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976336" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="Rk/55lnIrO7z9K86uNHQ8xdF3WyKzRqnaCirDaSMjt+9KoopkTulnC0SR82gTcZe9OiWbOwLUBC9G3FkB7w+AQ=="/>
             </sparkle:deltas>
-        </item>
-        <item>
-            <title>0.6</title>
-            <pubDate>Sun, 06 Dec 2026 10:53:38 +0530</pubDate>
-            <sparkle:version>9</sparkle:version>
-            <sparkle:shortVersionString>0.6</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<h2>Yapper 0.6</h2>
-<ul>
-  <li>Sign in once with your Yapper account; Settings → Account shows who's signed in.</li>
-  <li>Setup runs once. If a permission gets switched off later, a small banner says what stopped working.</li>
-  <li>Yapper now updates itself.</li>
-</ul>
-]]></description>
-            <enclosure url="https://www.mightystar.org/downloads/Yapper-0.6.dmg" length="11723354" type="application/octet-stream" sparkle:edSignature="U26VRGRGh7QYq1AMcOliDgsuXlHfctH7Sr8xfNvY5TRS9m8MhwWD9xeU56Yqwu4ukjxjeFVDSinZYO5Cy+IfCg=="/>
         </item>
     </channel>
 </rss>
