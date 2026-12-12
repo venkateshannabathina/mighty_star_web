@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>feedback · yapper</title>
+  <link rel="icon" href="yapper-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#0f1012; --card:#17181b; --line:#26282c; --text:#ececee; --muted:#8b8d93; --bug:#ff7a6b; --idea:#5fc0f6; --other:#b9a3ff; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:14px/1.5 Inter, system-ui, sans-serif; }
+    main { max-width:1080px; margin:0 auto; padding:32px 24px 64px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:24px; }
+    h1 { font-size:22px; margin:0; font-weight:700; }
+    h2 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 12px; font-weight:600; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
+    .muted { color:var(--muted); }
+    button, input, select { font:inherit; color:var(--text); background:#202226; border:1px solid var(--line); border-radius:9px; padding:8px 12px; }
+    button { cursor:pointer; font-weight:600; }
+    button:hover { background:#2a2c31; }
+    button.primary { background:#ececee; color:#111; border-color:#ececee; }
+    #signin { max-width:360px; margin:12vh auto; display:grid; gap:10px; }
+    #signin h1 { margin-bottom:6px; }
+    .error { color:var(--bug); min-height:1.2em; }
+    .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:12px; }
+    .stat b { display:block; font-size:28px; font-weight:700; }
+    .charts { display:grid; grid-template-columns:2fr 1fr; gap:12px; margin-bottom:24px; }
+    .bars { display:flex; align-items:flex-end; gap:4px; height:120px; }
+    .bars div { flex:1; background:var(--idea); border-radius:3px 3px 0 0; min-height:2px; position:relative; }
+    .bars div.bug { background:var(--bug); }
+    .axis { display:flex; justify-content:space-between; font:11px "Geist Mono", monospace; color:var(--muted); margin-top:6px; }
+    .rows div { display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid var(--line); font-family:"Geist Mono", monospace; font-size:13px; }
+    .rows div:last-child { border-bottom:0; }
+    .filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+    .filters input { flex:1; min-width:180px; }
+    .item { border-top:1px solid var(--line); padding:14px 0; }
+    .item:first-child { border-top:0; }
+    .meta { display:flex; gap:10px; flex-wrap:wrap; align-items:center; font:12px "Geist Mono", monospace; color:var(--muted); margin-bottom:6px; }
+    .tag { padding:2px 8px; border-radius:20px; font-weight:600; color:#111; }
+    .tag.bug { background:var(--bug); } .tag.idea { background:var(--idea); } .tag.other { background:var(--other); }
+    .msg { white-space:pre-wrap; word-break:break-word; }
+    details { margin-top:6px; } summary { cursor:pointer; color:var(--muted); font-size:12px; }
+    pre { background:#0b0c0d; border:1px solid var(--line); border-radius:9px; padding:10px; overflow:auto; max-height:320px; font:12px/1.45 "Geist Mono", monospace; }
+    .del { margin-left:auto; padding:2px 8px; font-size:12px; color:var(--muted); }
+    [hidden] { display:none !important; }
+    @media (max-width:760px) { .stats { grid-template-columns:repeat(2,1fr); } .charts { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<main>
+  <!-- Sign-in: only the developer's account can read feedback (row-level security in Supabase). -->
+  <form id="signin" class="card" hidden>
+    <img src="yapper-icon.png" alt="Yapper" width="72" height="72" style="justify-self:center;border-radius:16px">
+    <h1 style="text-align:center">Yapper</h1>
+    <p class="muted" style="margin:0 0 8px;text-align:center">For Yapper developers only.</p>
+    <input id="email" type="email" placeholder="Email" autocomplete="username" required>
+    <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
+    <button class="primary" type="submit">Sign in</button>
+    <div id="signin-error" class="error"></div>
+  </form>
+
+  <div id="setup" class="card" hidden>
+    <h1>Yapper feedback</h1>
+    <p class="muted">Not connected yet: put your Supabase project URL and anon key in <code>dashboard/index.html</code> (SUPABASE_URL and SUPABASE_ANON_KEY).</p>
+  </div>
+
+  <section id="app" hidden>
+    <header>
+      <h1>Yapper feedback</h1>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span id="who" class="muted"></span>
+        <button id="refresh" type="button">Refresh</button>
+        <button id="signout" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <div class="stats">
+      <div class="card stat"><span class="muted">Total</span><b id="s-total">0</b></div>
+      <div class="card stat"><span class="muted">Bugs</span><b id="s-bug" style="color:var(--bug)">0</b></div>
+      <div class="card stat"><span class="muted">Ideas</span><b id="s-idea" style="color:var(--idea)">0</b></div>
+      <div class="card stat"><span class="muted">Last 7 days</span><b id="s-week">0</b></div>
+    </div>
+
+    <div class="charts">
+      <div class="card">
+        <h2>Per day, last 30 days <span style="text-transform:none;letter-spacing:0">(<span style="color:var(--bug)">■</span> bugs <span style="color:var(--idea)">■</span> ideas)</span></h2>
+        <div id="days" class="bars"></div>
+        <div class="axis"><span id="d-first"></span><span>today</span></div>
+      </div>
+      <div class="card">
+        <h2>Per version</h2>
+        <div id="versions" class="rows"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="filters">
+        <select id="f-kind"><option value="">All kinds</option><option value="bug">Bugs</option><option value="idea">Ideas</option><option value="other">Other</option></select>
+        <select id="f-version"><option value="">All versions</option></select>
+        <input id="f-text" type="search" placeholder="Search feedback">
+      </div>
+      <div id="list"></div>
+      <p id="empty" class="muted" hidden>No feedback matches.</p>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script>
+  // Public values: the anon key can only add feedback; reading needs the developer's sign-in.
+  const SUPABASE_URL = "https://dzbahimlqjybhidhmrzt.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_9SMAdZ8gMq3Zef3cdyXI5A_ltCvqRkR";
+
+  const $ = (id) => document.getElementById(id);
+  let rows = [];
+
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+    $("setup").hidden = false;
+  } else {
+    const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    async function show() {
+      const { data: { session } } = await db.auth.getSession();
+      $("signin").hidden = !!session;
+      $("app").hidden = !session;
+      if (session) { $("who").textContent = session.user.email; await load(); }
+    }
+
+    async function load() {
+      const { data, error } = await db.from("feedback").select("*").order("created_at", { ascending: false }).limit(2000);
+      if (error) { $("list").textContent = "Couldn't load feedback: " + error.message; return; }
+      rows = data;
+      if (!rows.length) { $("list").innerHTML = ""; }
+      stats(); versions(); render();
+    }
+
+    $("signin").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("signin-error").textContent = "";
+      const { error } = await db.auth.signInWithPassword({ email: $("email").value, password: $("password").value });
+      if (error) $("signin-error").textContent = error.message; else show();
+    });
+    $("signout").onclick = async () => { await db.auth.signOut(); show(); };
+    $("refresh").onclick = load;
+    ["f-kind", "f-version", "f-text"].forEach((id) => $(id).addEventListener("input", render));
+
+    window.removeFeedback = async (id) => {
+      if (!confirm("Delete this feedback for good?")) return;
+      const { error } = await db.from("feedback").delete().eq("id", id);
+      if (error) alert(error.message); else { rows = rows.filter((r) => r.id !== id); stats(); versions(); render(); }
+    };
+
+    show();
+  }
+
+  function dayKey(d) { return d.toISOString().slice(0, 10); }
+
+  function stats() {
+    const week = Date.now() - 7 * 864e5;
+    $("s-total").textContent = rows.length;
+    $("s-bug").textContent = rows.filter((r) => r.kind === "bug").length;
+    $("s-idea").textContent = rows.filter((r) => r.kind === "idea").length;
+    $("s-week").textContent = rows.filter((r) => new Date(r.created_at) >= week).length;
+
+    const days = [];
+    for (let i = 29; i >= 0; i--) days.push(dayKey(new Date(Date.now() - i * 864e5)));
+    const count = Object.fromEntries(days.map((d) => [d, { bug: 0, other: 0 }]));
+    rows.forEach((r) => { const d = count[dayKey(new Date(r.created_at))]; if (d) d[r.kind === "bug" ? "bug" : "other"]++; });
+    const max = Math.max(1, ...days.map((d) => count[d].bug + count[d].other));
+    $("days").innerHTML = days.map((d) => {
+      const c = count[d], total = c.bug + c.other;
+      return `<div title="${d}: ${c.bug} bugs, ${c.other} ideas/other" style="height:${(total / max) * 100}%;background:linear-gradient(to top,var(--bug) ${total ? (c.bug / total) * 100 : 0}%,var(--idea) 0)"></div>`;
+    }).join("");
+    $("d-first").textContent = days[0].slice(5);
+  }
+
+  function versions() {
+    const byVersion = {};
+    rows.forEach((r) => { const v = r.app_version || "?"; byVersion[v] = byVersion[v] || { bug: 0, all: 0 }; byVersion[v].all++; if (r.kind === "bug") byVersion[v].bug++; });
+    const list = Object.entries(byVersion).sort((a, b) => b[0].localeCompare(a[0], undefined, { numeric: true }));
+    $("versions").innerHTML = list.length
+      ? list.map(([v, c]) => `<div><span>${esc(v)}</span><span>${c.all} · <span style="color:var(--bug)">${c.bug} bugs</span></span></div>`).join("")
+      : `<div class="muted">No feedback yet.</div>`;
+    const select = $("f-version"), current = select.value;
+    select.innerHTML = `<option value="">All versions</option>` + list.map(([v]) => `<option>${esc(v)}</option>`).join("");
+    select.value = current;
+  }
+
+  function render() {
+    const kind = $("f-kind").value, version = $("f-version").value, text = $("f-text").value.toLowerCase();
+    const shown = rows.filter((r) => (!kind || r.kind === kind) && (!version || (r.app_version || "?") === version) && (!text || r.message.toLowerCase().includes(text)));
+    $("empty").hidden = shown.length > 0;
+    $("list").innerHTML = shown.map((r) => `
+      <div class="item">
+        <div class="meta">
+          <span class="tag ${esc(r.kind)}">${esc(r.kind)}</span>
+          <span>${new Date(r.created_at).toLocaleString()}</span>
+          <span>Yapper ${esc(r.app_version)} (${esc(r.build)})</span>
+          <span>${esc(r.os_version)}</span>
+          <span>${esc(r.machine)}</span>
+          <button class="del" onclick="removeFeedback(${Number(r.id)})">Delete</button>
+        </div>
+        <div class="msg">${esc(r.message)}</div>
+        ${r.log ? `<details><summary>Log</summary><pre>${esc(r.log)}</pre></details>` : ""}
+      </div>`).join("");
+  }
+
+  function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]); }
+</script>
+</body>
+</html>
