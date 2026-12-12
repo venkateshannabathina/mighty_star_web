@@ -60,7 +60,18 @@
     <input id="email" type="email" placeholder="Email" autocomplete="username" required>
     <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
     <button class="primary" type="submit">Sign in</button>
+    <button id="forgot" type="button" style="background:none;border:0;color:var(--muted);font-weight:500;padding:2px">Forgot password?</button>
     <div id="signin-error" class="error"></div>
+  </form>
+
+  <!-- Opened from the password-reset email: choose a new password. -->
+  <form id="newpass" class="card" hidden style="max-width:360px;margin:12vh auto;display:grid;gap:10px">
+    <img src="yapper-icon.png" alt="Yapper" width="72" height="72" style="justify-self:center;border-radius:16px">
+    <h1 style="text-align:center;margin:0">Set a new password</h1>
+    <input id="newpass1" type="password" placeholder="New password (8+ characters)" autocomplete="new-password" minlength="8" required>
+    <input id="newpass2" type="password" placeholder="Type it again" autocomplete="new-password" minlength="8" required>
+    <button class="primary" type="submit">Save password</button>
+    <div id="newpass-error" class="error"></div>
   </form>
 
   <div id="setup" class="card" hidden>
@@ -123,8 +134,13 @@
   } else {
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+    let recovering = /type=recovery/.test(location.hash);
+    db.auth.onAuthStateChange((event) => { if (event === "PASSWORD_RECOVERY") { recovering = true; show(); } });
+
     async function show() {
       const { data: { session } } = await db.auth.getSession();
+      $("newpass").hidden = !(session && recovering);
+      if (session && recovering) { $("signin").hidden = true; $("app").hidden = true; return; }
       $("signin").hidden = !!session;
       $("app").hidden = !session;
       if (session) { $("who").textContent = session.user.email; await load(); }
@@ -143,6 +159,20 @@
       $("signin-error").textContent = "";
       const { error } = await db.auth.signInWithPassword({ email: $("email").value, password: $("password").value });
       if (error) $("signin-error").textContent = error.message; else show();
+    });
+    $("forgot").onclick = async () => {
+      const email = $("email").value.trim();
+      if (!email) { $("signin-error").textContent = "Type your email first, then press Forgot password."; return; }
+      const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+      $("signin-error").style.color = error ? "" : "var(--muted)";
+      $("signin-error").textContent = error ? error.message : "Check your email for a link to set a new password.";
+    };
+    $("newpass").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if ($("newpass1").value !== $("newpass2").value) { $("newpass-error").textContent = "The two passwords don't match."; return; }
+      const { error } = await db.auth.updateUser({ password: $("newpass1").value });
+      if (error) { $("newpass-error").textContent = error.message; return; }
+      recovering = false; history.replaceState(null, "", location.pathname); show();
     });
     $("signout").onclick = async () => { await db.auth.signOut(); show(); };
     $("refresh").onclick = load;
