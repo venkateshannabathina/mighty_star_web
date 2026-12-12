@@ -26,7 +26,7 @@
 <body>
 
 <!-- yapper links: every download button opens mac.html, which holds the real download link (downloads/Yapper-<version>.dmg).
-     replace "#yapper-discord", "#yapper-instagram" and "#yapper-x" below with your real links. -->
+     support links point at the app's github issues; social links are the mighty star accounts. -->
 
 <!-- shared svg symbols -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -127,10 +127,10 @@
     </div>
     <div class="trust-notes-grid reveal">
       <div class="tnote cream"><div class="tnote-h">microphone</div><p>yapper uses your mic to hear what you dictate. you can turn access off any time in system settings.</p></div>
-      <div class="tnote blue"><div class="tnote-h">processing</div><p>your audio is turned into text by a speech model on your mac. on free and pro, it never leaves your mac.</p></div>
-      <div class="tnote pink"><div class="tnote-h">no api key</div><p>you don't need an ai provider or an api key. the speech model runs on your mac.</p></div>
+      <div class="tnote blue"><div class="tnote-h">processing</div><p>apple speech turns your audio into text. yapper asks for on-device recognition whenever your language supports it; other languages may use apple's online speech service. yapper never writes the recording to disk.</p></div>
+      <div class="tnote pink"><div class="tnote-h">history</div><p>your transcripts are kept in a file on your mac (~/Library/Application Support/Yapper) so you can copy them again. nothing is synced to a server.</p></div>
       <div class="tnote cream"><div class="tnote-h">typing</div><p>accessibility access lets yapper type your words into other apps, right at your cursor.</p></div>
-      <div class="tnote blue"><div class="tnote-h">billing</div><p>the free plan costs nothing. pro is ₹67 a month for a better speech model.</p></div>
+      <div class="tnote blue"><div class="tnote-h">chatgpt &amp; claude</div><p>only when you start with “chatgpt,” or “hey claude,” does yapper hand that text to the chatgpt or claude app on your mac. from there, that app's own privacy terms apply.</p></div>
       <div class="tnote pink"><div class="tnote-h">download</div><p>this build isn't apple-notarized yet, so macos may ask you to allow it the first time. keep gatekeeper on.</p></div>
     </div>
   </section>
@@ -158,17 +158,17 @@
         <a class="footer-link" href="changelog.html">release notes</a>
         <span class="footer-link">privacy policy</span>
         <span class="footer-link">terms of use</span>
-        <a class="footer-link" href="#yapper-discord">support</a>
+        <a class="footer-link" href="https://github.com/venkateshannabathina/Yapper-application-macOS/issues">support</a>
       </div>
       <div class="footer-col">
         <p class="footer-head">connect</p>
-        <a class="footer-link" href="#yapper-instagram">instagram</a>
-        <a class="footer-link" href="#yapper-x">x (twitter)</a>
-        <a class="footer-link" href="#yapper-discord">discord</a>
+        <a class="footer-link" href="https://www.instagram.com/mightystar.ai/">instagram</a>
+        <a class="footer-link" href="https://x.com/mightystarai">x (twitter)</a>
+        <a class="footer-link" href="https://discord.gg/FeKcy3sMdG">discord</a>
       </div>
       <div class="footer-col">
         <p class="footer-head">disclaimer</p>
-        <p class="footer-disc">*on free and pro, yapper turns your audio into text on your mac. it never leaves your mac*</p>
+        <p class="footer-disc">*yapper uses apple speech, on your mac when your language supports it. yapper never saves your recordings. not affiliated with apple, openai or anthropic*</p>
       </div>
     </div>
 

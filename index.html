@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>yapper · voice dictation for your mac</title>
-  <meta name="description" content="yapper is voice dictation for your mac. hold a shortcut, talk, and your words appear wherever you type. free with a local speech model, or ₹67 a month for a better one. your voice stays on your mac.">
+  <meta name="description" content="yapper is voice dictation for your mac. hold fn, talk, and your words are typed wherever your cursor is. hands-free mode for long prompts, live dictate from your earbuds, and a quick way to send what you say to chatgpt or claude. free preview for macos 14+.">
   <meta name="theme-color" content="#f5f5f5">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%235b3f9e'/%3E%3Cpath d='M20 14h24a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H30l-9 7 1.6-7.4A8 8 0 0 1 12 34V22a8 8 0 0 1 8-8z' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,8 +26,7 @@
 <body>
 
 <!-- yapper links: every download button opens mac.html, which holds the real download link (downloads/Yapper-<version>.dmg).
-     replace "#get-yapper-pro" (the ₹67 pro button in pricing), "#yapper-discord", "#yapper-instagram"
-     and "#yapper-x" below with your real links. -->
+     support links point at the app's github issues; social links are the mighty star accounts. -->
 
 <!-- shared svg symbols -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -146,7 +145,7 @@
         </div>
         <div class="btn-col auto">
           <a class="btn grey" href="install.html"><i class="gloss"></i><svg class="ico" aria-hidden="true"><use href="#book"/></svg><span>installation guide</span></a>
-          <div class="btn-sub">your voice stays on your mac</div>
+          <div class="btn-sub">free preview. no api key</div>
         </div>
       </div>
     </div>
@@ -161,8 +160,8 @@
           <div class="feat-wave"><div class="wbars"></div></div>
           <div class="feat-mid"><div class="feat-convo"><div class="feat-pill" data-tone="blue"><svg class="bub" aria-hidden="true"></svg><i class="gl"></i><span></span></div></div></div>
           <div class="feat-copy">
-            <h2 class="feat-h">hold a key and talk</h2>
-            <p class="feat-d">press your shortcut, say what you want to write and let go. yapper turns your voice into text.</p>
+            <h2 class="feat-h">hold fn and talk</h2>
+            <p class="feat-d">hold fn, say what you want to write, and let go. a small pill with a live waveform shows yapper is listening. press esc to throw it away.</p>
           </div>
         </div>
         <div class="feat-win reveal">
@@ -204,38 +203,67 @@
           <div class="feat-mid"><div class="feat-convo"><div class="feat-pill" data-tone="orange"><svg class="bub" aria-hidden="true"></svg><i class="gl"></i><span></span></div></div></div>
           <div class="feat-copy">
             <h2 class="feat-h">it types where you type</h2>
-            <p class="feat-d">your words land right at your cursor, in mail, notes, docs, chats or any other text field on your mac.</p>
+            <p class="feat-d">your words land at your cursor, in mail, notes, docs, chats or your editor. if a field won't take them, they wait in yapper's history with a copy button.</p>
           </div>
         </div>
       </div>
 
-      <div class="feat-row" data-say="new paragraph">
+      <div class="feat-row" data-say="double tap fn">
         <div class="feat-trans reveal rv-late">
           <div class="feat-wave"><div class="wbars"></div></div>
           <div class="feat-mid"><div class="feat-convo"><div class="feat-pill" data-tone="teal"><svg class="bub" aria-hidden="true"></svg><i class="gl"></i><span></span></div></div></div>
           <div class="feat-copy">
-            <h2 class="feat-h">your voice stays on your mac</h2>
-            <p class="feat-d">the speech-to-text model runs right on your mac, so your audio never leaves it. free uses the local model. pro switches to a better one.</p>
+            <h2 class="feat-h">three ways to talk</h2>
+            <p class="feat-d">hold fn for a quick line. double-tap fn for hands-free, when the prompt is long: talk as long as you like and press fn again to stop. live dictate starts from a double-tap on your earbuds, for when you're away from the keyboard.</p>
           </div>
         </div>
         <div class="feat-win reveal">
           <div class="feat-desktop"><div class="wall ocean"></div>
             <div class="feat-fig">
-              <div class="bar"><span class="dots"><i></i><i></i><i></i></span><div class="t">Settings</div></div>
+              <div class="bar"><span class="dots"><i></i><i></i><i></i></span><div class="t">Modes</div></div>
               <div class="canvas">
                 <div class="scene" style="background:linear-gradient(170deg,#eaf3ff,#f4f0ff 60%,#e7fbf6)">
                   <div class="prefs">
-                    <h4>speech-to-text model</h4>
-                    <div class="seg"><span class="on">local</span><span>pro</span></div>
-                    <div class="field">runs on this mac<span class="ok">✓</span></div>
-                    <div class="verified">your audio never leaves your mac</div>
-                    <div class="pref-row"><div>push to talk<br><small>hold fn</small></div><span class="tog"></span></div>
-                    <div class="pref-row"><div>type at cursor<br><small>any app with a text field</small></div><span class="tog"></span></div>
-                    <div class="pref-row"><div>microphone<br><small>built-in mic</small></div><span class="tog"></span></div>
+                    <h4>how do you want to talk?</h4>
+                    <div class="seg"><span class="on">at the desk</span><span>away</span></div>
+                    <div class="field">speech: apple speech, on this mac when supported<span class="ok">✓</span></div>
+                    <div class="verified">yapper never saves your recordings</div>
+                    <div class="pref-row"><div>hold to talk<br><small>hold fn, let go to paste</small></div><span class="tog"></span></div>
+                    <div class="pref-row"><div>hands-free<br><small>double-tap fn, press fn to stop</small></div><span class="tog"></span></div>
+                    <div class="pref-row"><div>live dictate<br><small>double-tap your earbuds · needs earphones</small></div><span class="tog"></span></div>
                   </div>
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feat-row align-right" data-say="hey claude">
+        <div class="feat-win reveal">
+          <div class="feat-desktop"><div class="wall dawn"></div>
+            <div class="feat-fig">
+              <div class="bar"><span class="dots"><i></i><i></i><i></i></span><div class="t">Claude</div></div>
+              <div class="canvas">
+                <div class="scene" style="background:linear-gradient(160deg,#fff1e8,#f6ece4 55%,#efe7ff)">
+                  <div class="chat">
+                    <div class="chat-head"><div class="av"><div class="buddy sun"><div class="bd"></div><i class="eye l"></i><i class="eye r"></i><i class="mouth"></i></div></div><div>new chat<small>opened by yapper</small></div></div>
+                    <div class="chat-body">
+                      <div class="msg me">give me three names for a cat that sleeps all day</div>
+                    </div>
+                    <div class="voice-row"><span class="mic"><svg viewBox="0 0 12 12"><rect x="4" y="1" width="4" height="7" rx="2" fill="#fff"/><path d="M2.5 6a3.5 3.5 0 0 0 7 0M6 9.5V11" stroke="#fff" stroke-width="1.1" fill="none" stroke-linecap="round"/></svg></span>“hey claude, give me three names…”<span class="lv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="feat-trans reveal rv-late">
+          <div class="feat-wave"><div class="wbars"></div></div>
+          <div class="feat-mid"><div class="feat-convo"><div class="feat-pill" data-tone="orange"><svg class="bub" aria-hidden="true"></svg><i class="gl"></i><span></span></div></div></div>
+          <div class="feat-copy">
+            <h2 class="feat-h">talk to chatgpt or claude</h2>
+            <p class="feat-d">start with “chatgpt,” or “hey claude,” and yapper sends the rest to that app instead of the field you're in. in live dictate, the answer is read back in your earphones.</p>
           </div>
         </div>
       </div>
@@ -264,9 +292,9 @@
       <div class="doc">
         <p class="txt">typing is slow. talking is how we actually think.</p>
         <p class="txt">we just believe your words should move as fast as your thoughts.</p>
-        <p class="txt">so we took the speech models everyone else is using and put them <span class="ink">one shortcut away, in every app on your mac</span>.</p>
+        <p class="txt">so we took the speech recognition already built into your mac and put it <span class="ink">one key away, in every app you type in</span>.</p>
         <p class="txt">hold a key, say it, and get back to what you were doing.</p>
-        <p class="txt">it's early! download yapper, give it a try, and tell us what you think on discord.<span class="car">|</span></p>
+        <p class="txt">it's early, and it's a preview. download yapper, give it a try, and tell us what breaks on github.<span class="car">|</span></p>
         <div class="sign">
           <div class="who"><span class="av"><svg viewBox="0 0 48 48" fill="#fff"><use href="#mark"/></svg></span><span class="name"><span class="nm">Venkatesh Annabathina,</span><span class="b">maker</span></span></div>
           <div class="sig" aria-hidden="true">yapper</div>
@@ -297,16 +325,16 @@
         <div class="fb-card" style="--tint:#30b0c733">
           <div class="fb-bar"><span class="dots"><i></i><i></i><i></i></span><svg class="win-x"><use href="#winx"/></svg></div>
           <div class="fb-body">
-            <div class="fb-head"><div class="fb-av app"><svg viewBox="0 0 48 48" fill="#fff"><use href="#mark"/></svg></div><div class="fb-who"><span>pro</span><span class="fb-handle">@yapper</span></div><span class="fb-follow"><svg><use href="#person-add"/></svg></span></div>
-            <p class="fb-text">want sharper text? pro switches to a better speech model for ₹67 a month.</p>
-            <p class="fb-time">privacy</p>
+            <div class="fb-head"><div class="fb-av app"><svg viewBox="0 0 48 48" fill="#fff"><use href="#mark"/></svg></div><div class="fb-who"><span>hands-free</span><span class="fb-handle">@yapper</span></div><span class="fb-follow"><svg><use href="#person-add"/></svg></span></div>
+            <p class="fb-text">long prompt? double-tap fn and keep talking. press fn again when you're done. it can also stop itself after a quiet spell.</p>
+            <p class="fb-time">modes</p>
           </div>
         </div>
         <div class="fb-card m-hide" style="--tint:#ff3b3026">
           <div class="fb-bar"><span class="dots"><i></i><i></i><i></i></span><svg class="win-x"><use href="#winx"/></svg></div>
           <div class="fb-body">
             <div class="fb-head"><div class="fb-av app"><svg viewBox="0 0 48 48" fill="#fff"><use href="#mark"/></svg></div><div class="fb-who"><span>setup</span><span class="fb-handle">@yapper</span></div><span class="fb-follow"><svg><use href="#person-add"/></svg></span></div>
-            <p class="fb-text">no developer tools. drag it into applications, allow the microphone, and start talking.</p>
+            <p class="fb-text">drag it into applications, open it, and a short walkthrough sets up the microphone, speech and accessibility permissions.</p>
             <p class="fb-time">install</p>
           </div>
         </div>
@@ -325,16 +353,16 @@
           <div class="fb-bar"><span class="dots"><i></i><i></i><i></i></span><svg class="win-x"><use href="#winx"/></svg></div>
           <div class="fb-body">
             <div class="fb-head"><div class="fb-av app"><svg viewBox="0 0 48 48" fill="#fff"><use href="#mark"/></svg></div><div class="fb-who"><span>your audio</span><span class="fb-handle">@yapper</span></div><span class="fb-follow"><svg><use href="#person-add"/></svg></span></div>
-            <p class="fb-text">your voice is turned into text on your mac, on free and pro. it never leaves your mac.</p>
+            <p class="fb-text">apple speech turns your voice into text, on your mac whenever your language supports it. yapper never saves the recording.</p>
             <p class="fb-time">privacy</p>
           </div>
         </div>
         <div class="fb-card m-hide" style="--tint:#5856d633">
           <div class="fb-bar"><span class="dots"><i></i><i></i><i></i></span><svg class="win-x"><use href="#winx"/></svg></div>
           <div class="fb-body">
-            <div class="fb-head"><div class="fb-av app"><svg viewBox="0 0 48 48" fill="#fff"><use href="#mark"/></svg></div><div class="fb-who"><span>discord</span><span class="fb-handle">@yapper</span></div><span class="fb-follow"><svg><use href="#person-add"/></svg></span></div>
-            <p class="fb-text">bugs, ideas or just want to say hi? come hang out with us on discord.</p>
-            <p class="fb-time">community</p>
+            <div class="fb-head"><div class="fb-av app"><svg viewBox="0 0 48 48" fill="#fff"><use href="#mark"/></svg></div><div class="fb-who"><span>earbuds</span><span class="fb-handle">@yapper</span></div><span class="fb-follow"><svg><use href="#person-add"/></svg></span></div>
+            <p class="fb-text">turn on live dictate, then double-tap your earbuds to talk. when live is off, the tap goes back to your music.</p>
+            <p class="fb-time">live dictate</p>
           </div>
         </div>
       </div>
@@ -360,7 +388,7 @@
           <div class="fb-bar"><span class="dots"><i></i><i></i><i></i></span><svg class="win-x"><use href="#winx"/></svg></div>
           <div class="fb-body">
             <div class="fb-head"><div class="fb-av app"><svg viewBox="0 0 48 48" fill="#fff"><use href="#mark"/></svg></div><div class="fb-who"><span>requirements</span><span class="fb-handle">@yapper</span></div><span class="fb-follow"><svg><use href="#person-add"/></svg></span></div>
-            <p class="fb-text">apple silicon (m1 or later) on macos 14+ and a microphone. no api key needed.</p>
+            <p class="fb-text">apple silicon (m1 or later), macos 14 or newer and a microphone. no api key needed.</p>
             <p class="fb-time">mac</p>
           </div>
         </div>
@@ -369,7 +397,7 @@
 
     <div class="fb-banner reveal">
       <div class="fb-banner-thumb" aria-hidden="true"><div class="buddy"><div class="bd"></div><i class="eye l"></i><i class="eye r"></i><i class="blush l"></i><i class="blush r"></i><i class="mouth"></i></div></div>
-      <div class="fb-banner-inner">yapper is out now for apple silicon macs. <a class="fb-banner-link" href="mac.html">get it</a></div>
+      <div class="fb-banner-inner">the yapper preview is out for apple silicon macs. <a class="fb-banner-link" href="mac.html">get it</a></div>
     </div>
   </section>
 
@@ -381,7 +409,7 @@
       <div class="pr-header reveal rv-late">
         <div class="plabel">pricing</div>
         <h2 class="pr-title">yapper, your way</h2>
-        <p class="pr-sub">both run on your mac. upgrade for a better model.</p>
+        <p class="pr-sub">yapper is free while it's in preview. pro is on the way.</p>
       </div>
 
       <div class="pr-cards reveal">
@@ -389,7 +417,7 @@
           <div class="pr-card-bar"><span class="dots"><i></i><i></i><i></i></span></div>
           <div class="pr-card-body">
             <div class="pr-card-head"><p class="pr-card-title">free</p></div>
-            <div class="pr-card-tag"><p class="pr-card-tagline">runs right on your mac.</p><p class="pr-card-subtag">best for getting started</p></div>
+            <div class="pr-card-tag"><p class="pr-card-tagline">everything in the app today.</p><p class="pr-card-subtag">the current preview</p></div>
             <div class="pr-divider"></div>
             <div class="pr-price-block">
               <span class="pr-price">₹0</span>
@@ -399,31 +427,31 @@
             <div class="pr-divider"></div>
             <div class="pr-inc">
               <p class="pr-inc-label">includes</p>
-              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>push-to-talk dictation</span></div>
-              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>works in any app with a text field</span></div>
-              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>local speech-to-text model</span></div>
+              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>hold fn, hands-free and live dictate</span></div>
+              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>types into any app with a text field</span></div>
+              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>send to chatgpt or claude by voice</span></div>
+              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>history with one-click copy</span></div>
             </div>
           </div>
         </div>
 
         <div class="pr-card pro">
-          <div class="pr-badge">better model</div>
+          <div class="pr-badge">coming soon</div>
           <div class="pr-card-bar"><span class="dots"><i></i><i></i><i></i></span></div>
           <div class="pr-card-body">
             <div class="pr-card-head"><p class="pr-card-title">pro</p></div>
-            <div class="pr-card-tag"><p class="pr-card-tagline">sharper speech to text.</p><p class="pr-card-subtag">best for accuracy</p></div>
+            <div class="pr-card-tag"><p class="pr-card-tagline">not available yet.</p><p class="pr-card-subtag">we'll say what's in it when it ships</p></div>
             <div class="pr-divider"></div>
             <div class="pr-price-block">
               <span class="pr-price">₹67<span class="pr-per">/month</span></span>
-              <p class="pr-price-note">unlocks the better speech model</p>
-              <a class="btn blue pr-cta" href="#get-yapper-pro"><i class="gloss"></i><span>get pro</span></a>
+              <p class="pr-price-note">planned price. you can't buy it yet</p>
+              <a class="btn blue pr-cta" href="changelog.html"><i class="gloss"></i><span>follow the changelog</span></a>
             </div>
             <div class="pr-divider"></div>
             <div class="pr-inc">
-              <p class="pr-inc-label">everything in free, plus</p>
-              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>a better speech-to-text model</span></div>
-              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>more accurate text</span></div>
-              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>fewer fixes after you talk</span></div>
+              <p class="pr-inc-label">until then</p>
+              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>every feature is in the free preview</span></div>
+              <div class="pr-inc-row"><svg><use href="#check"/></svg><span>nothing to pay, no card</span></div>
             </div>
           </div>
         </div>
@@ -439,7 +467,7 @@
             <div class="pr-builder-row">
               <div class="pr-builder-copy">
                 <p class="pr-builder-title">&lt; need a hand? &gt;<span class="pr-caret"></span></p>
-                <p class="pr-builder-sub">stuck installing? follow the step by step installation guide, or ask us on discord and we'll help you out *</p>
+                <p class="pr-builder-sub">stuck installing? follow the step by step installation guide, or open an issue on github and we'll help you out *</p>
               </div>
               <a class="btn white pr-builder-btn" href="install.html"><i class="gloss"></i><span>open the guide</span></a>
             </div>
@@ -461,31 +489,31 @@
 
     <div class="faq-list reveal">
       <div class="faq-item open" role="button" aria-expanded="true" tabindex="0">
-        <div class="faq-row"><div class="faq-text"><p class="faq-q">what is yapper?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">voice dictation for your mac. hold a shortcut, say what you want to write, and yapper types it wherever your cursor is.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
+        <div class="faq-row"><div class="faq-text"><p class="faq-q">what is yapper?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">voice dictation for your mac. hold fn, say what you want to write, and let go. yapper types it wherever your cursor is. it's an early preview.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
       </div>
       <div class="faq-item" role="button" aria-expanded="false" tabindex="0">
-        <div class="faq-row"><div class="faq-text"><p class="faq-q">is my voice private?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">yes. on free and pro, the speech model runs on your mac, so your audio never leaves it.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
+        <div class="faq-row"><div class="faq-text"><p class="faq-q">is my voice private?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">yapper uses apple speech and asks it to run on your mac whenever your language supports that. for languages without on-device support, apple's online speech service may be used. yapper never writes your recordings to disk, and your history stays in a file on your mac. if you start with “chatgpt,” or “hey claude,”, that text goes to that app.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
       </div>
       <div class="faq-item" role="button" aria-expanded="false" tabindex="0">
-        <div class="faq-row"><div class="faq-text"><p class="faq-q">what's the difference between free and pro?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">free uses the local speech-to-text model. pro, ₹67 a month, switches to a better model for more accurate text. both run on your mac.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
+        <div class="faq-row"><div class="faq-text"><p class="faq-q">what's hands-free and live dictate?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">hands-free is for long prompts: double-tap fn, talk, and press fn again to paste. live dictate is for when you're away from the keyboard: turn it on, then double-tap your earbuds to talk. it pastes, presses return and reads the answer back, so it needs earphones.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
       </div>
       <div class="faq-item" role="button" aria-expanded="false" tabindex="0">
-        <div class="faq-row"><div class="faq-text"><p class="faq-q">how do i dictate?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">click into any text field, hold your shortcut, talk, and let go. your words show up right at the cursor.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
+        <div class="faq-row"><div class="faq-text"><p class="faq-q">how do i dictate?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">click into any text field, hold fn, talk, and let go. your words show up at the cursor. you can change the shortcut, or add up to four, in settings → shortcuts.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
       </div>
       <div class="faq-item" role="button" aria-expanded="false" tabindex="0">
         <div class="faq-row"><div class="faq-text"><p class="faq-q">what do i need to run it?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">a mac with apple silicon (m1 or later) on macos 14 or higher, and a microphone. no api key and no developer tools needed.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
       </div>
       <div class="faq-item" role="button" aria-expanded="false" tabindex="0">
-        <div class="faq-row"><div class="faq-text"><p class="faq-q">is it free?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">yes. the free plan uses the local speech-to-text model and costs nothing. pro is ₹67 a month for a better model.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
+        <div class="faq-row"><div class="faq-text"><p class="faq-q">is it free?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">yes. the preview is free with every feature. a paid pro plan is planned but isn't available yet.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
       </div>
       <div class="faq-item" role="button" aria-expanded="false" tabindex="0">
-        <div class="faq-row"><div class="faq-text"><p class="faq-q">which languages does it understand?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">yapper understands the languages its speech-to-text model supports.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
+        <div class="faq-row"><div class="faq-text"><p class="faq-q">which languages does it understand?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">any language apple speech supports on your mac. pick yours in settings → my languages. the app itself is in english, japanese and telugu.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
       </div>
       <div class="faq-item" role="button" aria-expanded="false" tabindex="0">
         <div class="faq-row"><div class="faq-text"><p class="faq-q">macos won't open the app. what now?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">this independent build is locally signed and not apple-notarized. try opening it once, then go to system settings → privacy &amp; security → open anyway if you trust the download. keep gatekeeper on. the <a href="install.html">installation guide</a> walks through every step.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
       </div>
       <div class="faq-item" role="button" aria-expanded="false" tabindex="0">
-        <div class="faq-row"><div class="faq-text"><p class="faq-q">why does it ask for microphone and accessibility access?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">the microphone lets yapper hear you, and accessibility lets it type into other apps for you. you can change both any time in system settings → privacy &amp; security.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
+        <div class="faq-row"><div class="faq-text"><p class="faq-q">why does it ask for microphone and accessibility access?</p><div class="faq-a-wrap"><div class="faq-a-clip"><p class="faq-a">the microphone lets yapper hear you, speech recognition turns it into text, and accessibility lets it type into other apps for you. you can change them any time in system settings → privacy &amp; security.</p></div></div></div><svg class="faq-icon"><use href="#plus"/></svg></div>
       </div>
     </div>
   </section>
@@ -513,17 +541,17 @@
         <a class="footer-link" href="changelog.html">release notes</a>
         <span class="footer-link">privacy policy</span>
         <span class="footer-link">terms of use</span>
-        <a class="footer-link" href="#yapper-discord">support</a>
+        <a class="footer-link" href="https://github.com/venkateshannabathina/Yapper-application-macOS/issues">support</a>
       </div>
       <div class="footer-col">
         <p class="footer-head">connect</p>
-        <a class="footer-link" href="#yapper-instagram">instagram</a>
-        <a class="footer-link" href="#yapper-x">x (twitter)</a>
-        <a class="footer-link" href="#yapper-discord">discord</a>
+        <a class="footer-link" href="https://www.instagram.com/mightystar.ai/">instagram</a>
+        <a class="footer-link" href="https://x.com/mightystarai">x (twitter)</a>
+        <a class="footer-link" href="https://discord.gg/FeKcy3sMdG">discord</a>
       </div>
       <div class="footer-col">
         <p class="footer-head">disclaimer</p>
-        <p class="footer-disc">*on free and pro, yapper turns your audio into text on your mac. it never leaves your mac*</p>
+        <p class="footer-disc">*yapper uses apple speech, on your mac when your language supports it. yapper never saves your recordings. not affiliated with apple, openai or anthropic*</p>
       </div>
     </div>
 
