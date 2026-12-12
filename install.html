@@ -1,3 +1,115 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Install Yapper</title><style>*{box-sizing:border-box}body{max-width:720px;margin:70px auto;padding:0 25px;font:16px/1.7 -apple-system,BlinkMacSystemFont,Arial,sans-serif;background:#fafafa;color:#1d1d1f}h1{font-size:42px;line-height:1.1;letter-spacing:-1.5px}a{color:inherit}li{margin:14px 0}.muted{color:#6e6e73}footer{margin:40px 0}</style></head><body>
-<!-- the download link lives in mac.html; release notes live in changelog.html -->
-<a href="index.html">← Yapper</a><h1>Start talking, Yapper types.</h1><p class="muted">Yapper · Apple Silicon (M1 or later) · macOS 14+</p><ol><li><a href="mac.html">Download Yapper</a>, open the DMG, and drag Yapper into Applications.</li><li>Eject the disk and open Yapper from Applications.</li><li>If macOS blocks the app, first try opening it, then open <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> if you trust the download. Keep Gatekeeper enabled.</li><li>Allow <strong>Microphone</strong> access so Yapper can hear you, and <strong>Accessibility</strong> access so it can type into other apps.</li><li>Click into any text field, hold your dictation shortcut, talk, and let go. Your words appear at the cursor.</li></ol><p>No API key and no developer tools are required.</p><p class="muted">Yapper turns your speech into text on your Mac, so your audio never leaves it. The free plan uses the local model; pro is ₹67 a month for a better one.</p><footer><a href="changelog.html">Release notes &amp; checksums</a></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install Yapper on your Mac</title>
+  <meta name="description" content="How to install Yapper, open it the first time, and allow its permissions.">
+  <link rel="canonical" href="https://www.mightystar.org/install.html">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/fav-32.png">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yapper">
+  <meta property="og:title" content="Install Yapper on your Mac">
+  <meta property="og:description" content="How to install Yapper, open it the first time, and allow its permissions.">
+  <meta property="og:url" content="https://www.mightystar.org/install.html">
+  <meta property="og:image" content="https://www.mightystar.org/assets/brand/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@mightystarai">
+  <link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/brand/hand.png" alt="" width="26" height="26">Yapper</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#how">How it works</a>
+      <a href="/install.html" aria-current="page">Install guide</a>
+      <a href="/changelog.html">Changelog</a>
+      <a href="/privacy.html">Privacy</a>
+    </nav>
+    <a class="btn small" href="/mac.html">Download</a>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="narrow">
+    <h1>Install guide</h1>
+    <p>From download to your first dictation. It takes about two minutes.</p>
+  </div>
+</section>
+<section class="prose" style="border-top:0;padding-top:0">
+  <div class="narrow">
+    <p class="callout">You need a Mac with Apple silicon (M1 or later) on macOS 14 or later, and a microphone. Earphones are only needed for Live dictate.</p>
+    <h2>1. Download and install</h2>
+    <p><a href="/mac.html">Download Yapper</a>. Open <strong>Yapper.dmg</strong> from your Downloads folder and drag Yapper onto Applications. Then eject the disk image and open Yapper from Applications, not from the disk image.</p>
+    <h2>2. Open it the first time</h2>
+    <p>Yapper isn't notarized by Apple yet, so the first time you open it macOS says it can't check the app. Close that message, then open <strong>System Settings → Privacy &amp; Security</strong>, scroll down and click <strong>Open Anyway</strong> next to Yapper. You only do this once.</p>
+    <p>Please keep Gatekeeper on. Open Anyway only allows Yapper, nothing else.</p>
+    <h2>3. Sign in</h2>
+    <p>Yapper opens your browser to sign in, then brings you back to the app. You only do this once.</p>
+    <h2>4. Allow four permissions</h2>
+    <p>Yapper asks for four permissions, and explains each one as it asks: <strong>Microphone</strong> and <strong>Speech Recognition</strong> to hear you and turn speech into text, <strong>Accessibility</strong> to type into other apps, and <strong>Input Monitoring</strong> to notice when you hold Fn.</p>
+    <p>If Yapper doesn't appear in a System Settings list, use the help in Yapper's setup screen: it shows the exact app in Finder so you can drag it in.</p>
+    <h2>5. Talk</h2>
+    <ul>
+      <li><strong>Hold Fn</strong>, talk, let go. Text appears at your cursor.</li>
+      <li><strong>Double-tap Fn</strong> for Hands-free. Press Fn again to stop.</li>
+      <li><strong>Press Control + Option twice</strong> for Live dictate, with earphones connected. Then double-tap your earbuds to talk.</li>
+      <li>Press <strong>Esc</strong> to cancel.</li>
+    </ul>
+    <h2>Something not working?</h2>
+    <h3>Pressing Fn opens the emoji picker or macOS Dictation</h3>
+    <p>Open System Settings → Keyboard and set <strong>Press 🌐 key to</strong> to <strong>Do Nothing</strong>. If macOS Dictation's shortcut is "Press 🌐 twice", change it too.</p>
+    <h3>Live dictate says "Earphones required"</h3>
+    <p>Live reads answers aloud, so it only turns on when earphones are the sound output. Connect them, or click Switch if Yapper offers it.</p>
+    <h3>Text doesn't appear in an app</h3>
+    <p>Check that Accessibility is on for Yapper in System Settings → Privacy &amp; Security. If a field still won't take the text, Yapper keeps it so you can copy it.</p>
+    <h3>Still stuck</h3>
+    <p>Send feedback from Settings → About, or ask us on <a href="https://discord.gg/FeKcy3sMdG">Discord</a>.</p>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="about">
+      <a class="brand" href="/"><img src="/assets/brand/hand.png" alt="" width="26" height="26">Yapper</a>
+      <p>Free voice dictation for your Mac, made by Mighty Star.</p>
+    </div>
+    <div>
+      <h4>Yapper</h4>
+      <ul>
+        <li><a href="/mac.html">Download</a></li>
+        <li><a href="/install.html">Install guide</a></li>
+        <li><a href="/changelog.html">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>About</h4>
+      <ul>
+        <li><a href="/privacy.html">Privacy</a></li>
+        <li><a href="/#faq">FAQ</a></li>
+        <li><a href="https://discord.gg/FeKcy3sMdG">Support</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Follow</h4>
+      <ul>
+        <li><a href="https://discord.gg/FeKcy3sMdG">Discord</a></li>
+        <li><a href="https://www.instagram.com/mightystar.ai/">Instagram</a></li>
+        <li><a href="https://x.com/mightystarai">X</a></li>
+      </ul>
+    </div>
+    <p class="copy">© 2026 Mighty Star</p>
+  </div>
+</footer>
+</body>
+</html>

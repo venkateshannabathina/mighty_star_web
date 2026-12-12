@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy · Yapper</title>
+  <meta name="description" content="What Yapper and mightystar.org do with your voice, history and account.">
+  <link rel="canonical" href="https://www.mightystar.org/privacy.html">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/fav-32.png">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yapper">
+  <meta property="og:title" content="Privacy · Yapper">
+  <meta property="og:description" content="What Yapper and mightystar.org do with your voice, history and account.">
+  <meta property="og:url" content="https://www.mightystar.org/privacy.html">
+  <meta property="og:image" content="https://www.mightystar.org/assets/brand/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@mightystarai">
+  <link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/brand/hand.png" alt="" width="26" height="26">Yapper</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#how">How it works</a>
+      <a href="/install.html">Install guide</a>
+      <a href="/changelog.html">Changelog</a>
+      <a href="/privacy.html" aria-current="page">Privacy</a>
+    </nav>
+    <a class="btn small" href="/mac.html">Download</a>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="narrow">
+    <h1>Privacy</h1>
+    <p>What Yapper and this website do with your data, in plain words. Last updated 12 December 2026.</p>
+  </div>
+</section>
+<section class="prose" style="border-top:0;padding-top:0">
+  <div class="narrow">
+    <h2>Your voice</h2>
+    <ul>
+      <li>Yapper uses the microphone only while it's recording a dictation (holding Fn, Hands-free or a Live dictate recording) and when you test your mic during setup.</li>
+      <li>Speech is turned into text by Apple Speech. It runs on your Mac when your language supports on-device recognition. For other languages, or to retry a piece the on-device model missed, Apple's speech service is used, under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</li>
+      <li>Yapper never writes your recordings to disk and never sends them to us.</li>
+    </ul>
+    <h2>Your history and settings</h2>
+    <p>Your dictation history, word counts and settings are stored in a file on your Mac (<code>~/Library/Application Support/Yapper/</code>). They aren't uploaded to us.</p>
+    <h2>Permissions</h2>
+    <p>Yapper asks for four permissions, and explains each one as it asks: <strong>Microphone</strong> and <strong>Speech Recognition</strong> to hear you and turn speech into text, <strong>Accessibility</strong> to type into other apps, and <strong>Input Monitoring</strong> to notice when you hold Fn.</p>
+    <p>Input Monitoring is what lets Yapper notice when you press Fn and your other shortcuts.</p>
+    <h2>Your account</h2>
+    <p>You sign in once in your browser. Sign-in is handled by Auth0, which shares your name and email with Yapper. Yapper keeps your session in a private file on your Mac. Settings → Account → Sign Out removes it.</p>
+    <h2>Claude and ChatGPT</h2>
+    <p>When a dictation starts with "Hey Claude," or "ChatGPT,", Yapper passes that text to the Claude or ChatGPT app on your Mac. What happens next is covered by Anthropic's or OpenAI's own privacy policy.</p>
+    <h2>Answers read aloud</h2>
+    <p>In Live dictate, Yapper can read an assistant's answer aloud in your earphones. It uses Microsoft Edge's online voices for this, so the text being read is sent to Microsoft's speech service. Your recordings are not.</p>
+    <h2>Feedback you send</h2>
+    <p>When you send feedback from Settings → About, we receive what you wrote, whether it's a bug or an idea, Yapper's version, your macOS version and Mac model, and Yapper's log if one is attached. It is stored in our Supabase database, and only the developer can read it.</p>
+    <h2>Updates</h2>
+    <p>Yapper checks <code>mightystar.org</code> for new versions and downloads them from there. The check doesn't include your dictations, history or account.</p>
+    <h2>This website</h2>
+    <p>mightystar.org has no analytics, ads or tracking cookies, and loads no third-party scripts. It is hosted on GitHub Pages, which, like any web host, receives your IP address when you visit.</p>
+    <h2>Questions</h2>
+    <p>Ask us on <a href="https://discord.gg/FeKcy3sMdG">Discord</a>.</p>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="about">
+      <a class="brand" href="/"><img src="/assets/brand/hand.png" alt="" width="26" height="26">Yapper</a>
+      <p>Free voice dictation for your Mac, made by Mighty Star.</p>
+    </div>
+    <div>
+      <h4>Yapper</h4>
+      <ul>
+        <li><a href="/mac.html">Download</a></li>
+        <li><a href="/install.html">Install guide</a></li>
+        <li><a href="/changelog.html">Changelog</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>About</h4>
+      <ul>
+        <li><a href="/privacy.html">Privacy</a></li>
+        <li><a href="/#faq">FAQ</a></li>
+        <li><a href="https://discord.gg/FeKcy3sMdG">Support</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Follow</h4>
+      <ul>
+        <li><a href="https://discord.gg/FeKcy3sMdG">Discord</a></li>
+        <li><a href="https://www.instagram.com/mightystar.ai/">Instagram</a></li>
+        <li><a href="https://x.com/mightystarai">X</a></li>
+      </ul>
+    </div>
+    <p class="copy">© 2026 Mighty Star</p>
+  </div>
+</footer>
+</body>
+</html>
