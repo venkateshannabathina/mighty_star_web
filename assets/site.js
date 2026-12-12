@@ -35,7 +35,7 @@
 
   /* ---------------- feature demo videos ---------------- */
   // reduced motion: no autoplay, show the poster. otherwise only play while on screen.
-  $$('.feat-video').forEach(function (v) {
+  $$('.feat-video, .scene-video').forEach(function (v) {
     v.muted = true;
     if (reduce) { v.removeAttribute('autoplay'); v.pause(); v.load(); return; }
     if (!('IntersectionObserver' in window)) return;

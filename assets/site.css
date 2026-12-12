@@ -1572,3 +1572,6 @@ img.dl-phone-logo { width: 64px; height: 64px; }
   .hero-bg-video { object-fit: cover; }
   .sky, .sky-overlay { left: calc(-1 * var(--bleed, 0px)); width: calc(1440px + 2 * var(--bleed, 0px)); }
 }
+/* feature mockups sit on the same drifting-cloud sky as yapper's onboarding */
+.scene-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.scene .chat { z-index: 1; box-shadow: 0 18px 40px -16px #0b2f6a66; }
