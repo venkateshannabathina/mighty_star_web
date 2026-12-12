@@ -132,9 +132,17 @@
   if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
     $("setup").hidden = false;
   } else {
-    const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    // Implicit flow: the reset link carries its own token, so it works in whichever browser
+    // opens it (the default flow needs the same browser that asked for the email).
+    const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { flowType: "implicit", detectSessionInUrl: true } });
+    const linkInfo = new URLSearchParams(location.hash.slice(1));
 
-    let recovering = /type=recovery/.test(location.hash);
+    let recovering = linkInfo.get("type") === "recovery";
+    // An old or already-used reset link comes back with an error instead of a token.
+    if (linkInfo.get("error")) {
+      $("signin-error").textContent = (linkInfo.get("error_code") === "otp_expired" ? "That reset link has expired or was already used." : (linkInfo.get("error_description") || "That link didn't work.")) + " Type your email and press Forgot password? again.";
+      history.replaceState(null, "", location.pathname);
+    }
     db.auth.onAuthStateChange((event) => { if (event === "PASSWORD_RECOVERY") { recovering = true; show(); } });
 
     async function show() {
