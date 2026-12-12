@@ -1524,3 +1524,65 @@ a.footer-link:active { transform: scale(.97); }
   .cl-items li { font-size: 15px; }
   .cl-media { margin: 4px 0; aspect-ratio: 706 / 474; }
 }
+
+/* --------------------------------------------------------------------------
+   2026-12 cleanup: hand logo, honest hero line, purple accents
+   -------------------------------------------------------------------------- */
+/* hand logo: centered in the menubar like a real mac menubar, slides left on small screens */
+.menubar .left, .menubar .right { flex: 1 1 0%; min-width: 0; }
+.logo-link { display: block; flex: 0 0 auto; line-height: 0; border-radius: 8px; }
+.logo-link:focus-visible { outline: 2px solid #5b3f9e; outline-offset: 4px; }
+.hand-logo { width: 29px; height: 34px; transform-origin: 50% 90%; animation: logo-squish 7s infinite; transition: transform .15s; }
+.logo-link:hover .hand-logo { animation: none; transform: rotate(-8deg) scale(1.06); }
+.logo-link:active .hand-logo { transform: scale(.94); }
+@media (prefers-reduced-motion: reduce) { .hand-logo { animation: none; } }
+@media (max-width: 1023px) {
+  .menubar .left { display: none; }
+  .hand-logo { width: 24px; height: 28px; }
+}
+.hero .subtitle { font-size: 28px; font-weight: 600; letter-spacing: -.9px; width: 640px; }
+.subtitle-sub { color: #fff; font-size: 18px; line-height: 1.4; letter-spacing: -.4px; text-align: center; text-shadow: 0 1px 2px #0b2f6a80, 0 2px 14px #0b2f6a66; }
+.kc { flex-shrink: 0; min-width: 30px; padding: 2px 8px; border: 1px solid #0000002a; border-bottom-width: 2px; border-radius: 6px; background: #fff; color: #3d2a7a; font: 600 12px/1.4 var(--mono); text-align: center; white-space: nowrap; }
+.pr-cards { justify-content: center; }
+.footer-link:hover { color: #5b3f9e; }
+.faq-a a, .pr-builder-sub a, .dl-more a { color: #5b3f9e; }
+::selection { background: #e3d6ff; }
+/* plain-text pages (privacy, terms, install) inside the desktop stage */
+.legal { padding: 180px 0 120px; }
+.legal .page-head { text-align: center; margin-bottom: 56px; }
+.legal-body { width: 760px; margin: 0 auto; background: #fff; border: 1px solid #0000001a; border-radius: 14px; box-shadow: 0 18px 50px -24px #2b2f6b40; overflow: hidden; }
+.legal-body .titlebar { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 14px; background: #f3f0fa; border-bottom: 1px solid #0000000f; font-size: 13px; color: #0009; }
+.legal-body .doc { padding: 40px 56px 48px; font-size: 16px; line-height: 1.65; letter-spacing: -.2px; color: #1d1d1f; }
+.legal-body h2 { margin: 36px 0 10px; font-size: 21px; font-weight: 600; letter-spacing: -.5px; color: #000; }
+.legal-body h2:first-child { margin-top: 0; }
+.legal-body h3 { margin: 22px 0 6px; font-size: 16px; font-weight: 600; }
+.legal-body p { margin: 0 0 12px; }
+.legal-body ul, .legal-body ol { margin: 0 0 14px; padding-left: 22px; }
+.legal-body li { margin-bottom: 6px; }
+.legal-body a { color: #5b3f9e; }
+.legal-body code { font: 13px var(--mono); background: #f3f0fa; padding: 1px 5px; border-radius: 4px; }
+.legal-body .updated { color: #0008; font-size: 14px; margin-bottom: 26px; }
+.legal-body .note { background: #f6f2ff; border: 1px solid #e3d6ff; border-radius: 10px; padding: 12px 16px; margin: 0 0 20px; font-size: 15px; }
+.legal-body .shot { margin: 8px 0 18px; border: 1px solid #0000001a; border-radius: 10px; overflow: hidden; }
+@media (max-width: 1023px) {
+  .hero .subtitle { width: auto; max-width: 360px; font-size: 22px; }
+  .subtitle-sub { color: #0009; text-shadow: none; font-size: 16px; max-width: 340px; }
+  .legal { padding: 96px 16px 64px; }
+  .legal-body { width: 100%; }
+  .legal-body .doc { padding: 28px 22px 32px; }
+}
+.dl-first { margin-top: 48px; color: #000c; font-size: 15px; }
+.dl-first + .dl-more { margin-top: 14px; }
+img.dl-phone-logo { width: 64px; height: 64px; }
+/* softer focus effect on feature rows, so the page never looks half-loaded */
+.feat-row.dimmed { opacity: .6; transform: scale(.94); }
+
+/* wide monitors: the layout stops growing at 1.15x and the skies stretch to the window edges */
+@media (min-width: 1024px) {
+  .hero-bg { left: calc(-1 * var(--bleed, 0px)); width: calc(100% + 2 * var(--bleed, 0px)); aspect-ratio: auto; height: 100%; }
+  .hero-bg-video { object-fit: cover; }
+  .sky, .sky-overlay { left: calc(-1 * var(--bleed, 0px)); width: calc(1440px + 2 * var(--bleed, 0px)); }
+}
+/* feature mockups sit on the same drifting-cloud sky as yapper's onboarding */
+.scene-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.scene .chat { z-index: 1; box-shadow: 0 18px 40px -16px #0b2f6a66; }

@@ -35,7 +35,7 @@
 
   /* ---------------- feature demo videos ---------------- */
   // reduced motion: no autoplay, show the poster. otherwise only play while on screen.
-  $$('.feat-video').forEach(function (v) {
+  $$('.feat-video, .scene-video').forEach(function (v) {
     v.muted = true;
     if (reduce) { v.removeAttribute('autoplay'); v.pause(); v.load(); return; }
     if (!('IntersectionObserver' in window)) return;
@@ -93,7 +93,8 @@
   var tones = {
     blue: { fill: 'url(#bub-blue)', stroke: '#221898' },
     orange: { fill: 'url(#bub-orange)', stroke: '#9a5518' },
-    teal: { fill: 'url(#bub-teal)', stroke: '#158479' }
+    teal: { fill: 'url(#bub-teal)', stroke: '#158479' },
+    purple: { fill: 'url(#bub-purple)', stroke: '#5b3f9e' }
   };
   function drawBubble(pill) {
     var svg = $('.bub', pill);
@@ -334,12 +335,30 @@
 
   /* ---------------- scroll reveal ---------------- */
   var revealEls = $$('.reveal');
+  // backup for the observer: on every scroll, show anything that has reached the screen, so
+  // no part of the page can stay invisible (zoomed layouts can confuse IntersectionObserver).
+  var revealCheck = function () {
+    var h = window.innerHeight * 1.05;
+    revealEls.forEach(function (el) {
+      if (!el.classList.contains('in') && el.getBoundingClientRect().top < h) el.classList.add('in');
+    });
+  };
+  var revealQueued = false;
+  var queueReveal = function () {
+    if (revealQueued) return;
+    revealQueued = true;
+    requestAnimationFrame(function () { revealQueued = false; revealCheck(); });
+  };
+  window.addEventListener('scroll', queueReveal, { passive: true });
+  window.addEventListener('resize', queueReveal);
+  window.addEventListener('load', revealCheck);
+  setTimeout(revealCheck, 300);
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
       });
-    }, { rootMargin: '0px 0px -8% 0px' });
+    }, { rootMargin: '0px 0px 6% 0px' });
     revealEls.forEach(function (el) { io.observe(el); });
 
     var archesBox = $('.arches');
