@@ -3,6 +3,28 @@
     <channel>
         <title>Yapper</title>
         <item>
+            <title>0.9</title>
+            <pubDate>Sat, 12 Dec 2026 20:58:02 +0530</pubDate>
+            <sparkle:version>13</sparkle:version>
+            <sparkle:shortVersionString>0.9</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<h2>Yapper 0.9</h2>
+<ul>
+  <li><b>Fn just works.</b> Hold Fn to talk, double-tap it for Hands-free. It now works even when a password field or another app grabs the keyboard, and no more emoji picker popping up.</li>
+  <li><b>Live dictate with Control + Option.</b> Press them together twice to turn it on; a fresh session starts on its own page.</li>
+  <li><b>A cleaner Home.</b> Your dictations by day, newest first, with a copy button, and counters for your words, dictations and streak.</li>
+  <li><b>Updates you can see.</b> Yapper tells you when an update is ready and restarts into it with one click.</li>
+  <li>Shorter, simpler Settings, and Send Feedback right from Settings → About.</li>
+</ul>
+]]></description>
+            <enclosure url="https://www.mightystar.org/downloads/Yapper-0.9.dmg" length="8835959" type="application/octet-stream" sparkle:edSignature="3611NTHwyR3FPnHU9saNphdwvm6hjIuxsuQlkAwLV8SOfxNERYxMcj2xpuTGmyez3ny/3SVwG1J90pmYskZpBQ=="/>
+            <sparkle:deltas>
+                <enclosure url="https://www.mightystar.org/downloads/Yapper13-12.delta" sparkle:deltaFrom="12" length="546974" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976336" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="0enKQ1wZVZyDB9fhAlPeWiIyxijMcbmbKlEVBep2GeubDbqWti1TCRu8ks+YlDRE4Wq9m2xxfDWjVefp/B2HCQ=="/>
+                <enclosure url="https://www.mightystar.org/downloads/Yapper13-11.delta" sparkle:deltaFrom="11" length="6170910" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976336" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="HU0cgZa4nYm7pBlGpzbbhC7zjAyH610aM/bjf163KtGEHLNinVzFMxP+TYM8zBlbWR1S5h/N13dydBaGshNlDQ=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>0.8</title>
             <pubDate>Thu, 10 Dec 2026 22:39:17 +0530</pubDate>
             <sparkle:version>12</sparkle:version>
@@ -41,29 +63,6 @@
             <sparkle:deltas>
                 <enclosure url="https://www.mightystar.org/downloads/Yapper11-10.delta" sparkle:deltaFrom="10" length="519758" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976336" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="0XBvtfZ/pJ0klB9KPmGaKNXBoMkDzx+R2Q+3B6u4f5ib2a2YBOEx1FaSAw3M2ln80HDFWCEqNJzRXFxt7UVQAg=="/>
                 <enclosure url="https://www.mightystar.org/downloads/Yapper11-9.delta" sparkle:deltaFrom="9" length="776170" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976336" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="Hf6cgPPQxL/nUe0f7wm11ruQLh0Y9BONndDADokzZzsadKMVd/R2iZjOB/Ie8DsiM9jO8RK1r92s+FIAQnfLDw=="/>
-            </sparkle:deltas>
-        </item>
-        <item>
-            <title>0.7</title>
-            <pubDate>Tue, 08 Dec 2026 14:56:33 +0530</pubDate>
-            <sparkle:version>10</sparkle:version>
-            <sparkle:shortVersionString>0.7</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<h2>Yapper 0.7</h2>
-<ul>
-  <li><b>Three ways to dictate.</b> Hold Fn to talk. Double-tap Fn for Hands-free. With earphones on, the pill's red button turns on Live dictate: double-tap your earbuds to talk, send, and hear the answer.</li>
-  <li><b>Notices open from the pill</b> for earphones connecting (with battery), disconnecting, and the sound moving, with undo.</li>
-  <li><b>Summaries read aloud in natural Edge voices</b> (Ava by default). Pick the voice, rate, pitch and volume in Settings → Voice.</li>
-  <li>The pill says why when a dictation fails, like "Didn't catch that".</li>
-  <li>A silent Fn tap types nothing.</li>
-  <li>Mice and keyboards with media keys are left alone.</li>
-  <li>Earbuds that send Next or Previous track now work. Settings → Modes → Learn picks up which one.</li>
-</ul>
-]]></description>
-            <enclosure url="https://www.mightystar.org/downloads/Yapper-0.7.dmg" length="11933081" type="application/octet-stream" sparkle:edSignature="AeKPIKlpx5DSffTKNl7AByU4LWlBh87rxfHlhKl6Jj3iHlKNSVu2Fs7z0Xb2HlXodiTmmfy8PRNAj2yXTVkwDA=="/>
-            <sparkle:deltas>
-                <enclosure url="https://www.mightystar.org/downloads/Yapper10-9.delta" sparkle:deltaFrom="9" length="415878" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="976336" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="Rk/55lnIrO7z9K86uNHQ8xdF3WyKzRqnaCirDaSMjt+9KoopkTulnC0SR82gTcZe9OiWbOwLUBC9G3FkB7w+AQ=="/>
             </sparkle:deltas>
         </item>
     </channel>
