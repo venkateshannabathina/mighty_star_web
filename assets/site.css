@@ -1528,7 +1528,18 @@ a.footer-link:active { transform: scale(.97); }
 /* --------------------------------------------------------------------------
    2026-12 cleanup: hand logo, honest hero line, purple accents
    -------------------------------------------------------------------------- */
-.nav-hand { width: 16px; height: auto; margin: 0 6px 0 0; }
+/* hand logo: centered in the menubar like a real mac menubar, slides left on small screens */
+.menubar .left, .menubar .right { flex: 1 1 0%; min-width: 0; }
+.logo-link { display: block; flex: 0 0 auto; line-height: 0; border-radius: 8px; }
+.logo-link:focus-visible { outline: 2px solid #5b3f9e; outline-offset: 4px; }
+.hand-logo { width: 29px; height: 34px; transform-origin: 50% 90%; animation: logo-squish 7s infinite; transition: transform .15s; }
+.logo-link:hover .hand-logo { animation: none; transform: rotate(-8deg) scale(1.06); }
+.logo-link:active .hand-logo { transform: scale(.94); }
+@media (prefers-reduced-motion: reduce) { .hand-logo { animation: none; } }
+@media (max-width: 1023px) {
+  .menubar .left { display: none; }
+  .hand-logo { width: 24px; height: 28px; }
+}
 .hero .subtitle { font-size: 28px; font-weight: 600; letter-spacing: -.9px; width: 640px; }
 .subtitle-sub { color: #fff; font-size: 18px; line-height: 1.4; letter-spacing: -.4px; text-align: center; text-shadow: 0 1px 2px #0b2f6a80, 0 2px 14px #0b2f6a66; }
 .kc { flex-shrink: 0; min-width: 30px; padding: 2px 8px; border: 1px solid #0000002a; border-bottom-width: 2px; border-radius: 6px; background: #fff; color: #3d2a7a; font: 600 12px/1.4 var(--mono); text-align: center; white-space: nowrap; }
