@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>feedback · yapper</title>
+  <link rel="icon" href="yapper-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -53,8 +54,9 @@
 <main>
   <!-- Sign-in: only the developer's account can read feedback (row-level security in Supabase). -->
   <form id="signin" class="card" hidden>
-    <h1>Yapper feedback</h1>
-    <p class="muted" style="margin:0 0 6px">Developer sign-in.</p>
+    <img src="yapper-icon.png" alt="Yapper" width="72" height="72" style="justify-self:center;border-radius:16px">
+    <h1 style="text-align:center">Yapper</h1>
+    <p class="muted" style="margin:0 0 8px;text-align:center">For Yapper developers only.</p>
     <input id="email" type="email" placeholder="Email" autocomplete="username" required>
     <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
     <button class="primary" type="submit">Sign in</button>
