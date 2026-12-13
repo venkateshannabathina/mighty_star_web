@@ -1587,10 +1587,5 @@ img.dl-phone-logo { width: 64px; height: 64px; }
 .scene-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
 .scene .chat { z-index: 1; box-shadow: 0 18px 40px -16px #0b2f6a66; }
 
-/* recorded demos: the window takes the clip's own shape, so it fills the full width uncropped */
-.feat-win.demo-win { height: auto; }
-.demo-win .feat-desktop { position: relative; inset: auto; }
-.demo-win .feat-fig { height: auto; }
-.demo-win .feat-fig .canvas { flex: none; aspect-ratio: 1104 / 1000; }
+/* recorded demos are 16:10, the same shape as the feature windows: fill them edge to edge */
 .feat-video.demo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; background: #5d96dc; }
-@media (max-width: 1023px) { .feat-win.demo-win { aspect-ratio: auto; } }
