@@ -1589,3 +1589,36 @@ img.dl-phone-logo { width: 64px; height: 64px; }
 
 /* recorded demos are 16:10, the same shape as the feature windows: fill them edge to edge */
 .feat-video.demo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; background: #5d96dc; }
+
+/* --------------------------------------------------------------------------
+   simple landing (logo, two download buttons, one looping video, terms)
+   -------------------------------------------------------------------------- */
+
+body:has(.land) { background: var(--bg) var(--dots) 0 0 / 22px 22px; }
+.land { display: flex; flex-direction: column; align-items: center; min-height: calc(100vh - 53px); padding: 72px 24px 0; }
+.land-hero { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 1080px; }
+.land-brand { display: flex; align-items: flex-end; gap: 14px; }
+.land-hand { width: 116px; height: auto; }
+.land-title { display: flex; flex-direction: column; align-items: flex-end; padding-bottom: 6px; }
+.land-word { margin: 0; line-height: 0; }
+.land-word svg { width: 230px; height: auto; fill: #000; overflow: visible; }
+.land-tag { margin-top: 2px; font-size: 17px; letter-spacing: -.3px; color: #000c; }
+.land-btns { margin-top: 44px; gap: 20px; }
+.land-btns .btn-col { width: auto; }
+.btn.is-soon { cursor: default; }
+.btn.is-soon:hover { opacity: 1; }
+.btn.is-soon:active { transform: none; }
+.land-video { width: 100%; margin-top: 48px; border-radius: 24px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px #0000001a, 0 24px 60px #0000002e; aspect-ratio: 1312 / 820; }
+.land-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.land-foot { margin-top: auto; padding: 56px 0 28px; text-align: center; }
+.land-foot a { font-size: 13px; color: #0008; text-decoration: none; }
+.land-foot a:hover { color: #000; text-decoration: underline; }
+
+@media (max-width: 640px) {
+  .land { padding-top: 48px; }
+  .land-hand { width: 80px; }
+  .land-word svg { width: 160px; }
+  .land-tag { font-size: 14px; }
+  .land-btns { flex-direction: column; align-items: center; }
+  .land-video { margin-top: 36px; border-radius: 16px; }
+}
