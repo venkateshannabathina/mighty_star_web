@@ -1622,4 +1622,5 @@ html:has(.land) { scroll-snap-type: y proximity; scroll-padding-top: 53px; }
 
 @media (max-width: 640px) {
   .land-btns { flex-direction: column; align-items: center; }
+  .land-tag { left: auto; right: 0; }
 }
