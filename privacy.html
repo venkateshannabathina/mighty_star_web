@@ -40,12 +40,8 @@
       window.addEventListener('resize', fit);
     })();
   </script>
-<style>#loader{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#fff;transition:opacity .6s cubic-bezier(.4,0,.2,1),visibility .6s}#loader.done{opacity:0;visibility:hidden}.ld-num{font:600 clamp(96px,16vw,208px)/1 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.06em;font-variant-numeric:tabular-nums;color:#000;min-width:3ch;text-align:center;transition:transform .6s cubic-bezier(.4,0,.2,1),opacity .4s;-webkit-user-select:none;user-select:none}#loader.done .ld-num{transform:translateY(-24px);opacity:0}html.ld-lock{overflow:hidden}@media (prefers-reduced-motion:reduce){#loader,.ld-num{transition:none}}</style>
-  <noscript><style>#loader{display:none}</style></noscript>
 </head>
 <body>
-<div id="loader" role="progressbar" aria-label="loading"><span class="ld-num" id="ld-num">0</span></div>
-<script src="assets/loader.js"></script>
 
 <!-- yapper links: every download button opens mac.html, which holds the real download link (downloads/Yapper-<version>.dmg).
      support links point at the app's github issues; social links are the mighty star accounts. -->
@@ -98,14 +94,13 @@
   <div class="menubar-row">
     <div class="left">
       <nav class="menu-items" aria-label="main">
-        <a class="nav-brand" href="/" aria-label="yapper home"><svg class="nav-word" viewBox="0 0 424 124" aria-hidden="true"><use href="#wordmark-yapper"/></svg></a>
-        <a href="/#features">features</a>
-        <span class="nav-active">trust</span>
+        <a class="nav-brand" href="/" aria-label="mighty star home">mighty star</a>
+        <a href="/">products</a>
         <a href="/changelog">changelog</a>
       </nav>
     </div>
 
-    <a class="logo-link" href="/" aria-label="yapper home"><img class="hand-logo" src="assets/brand/hand.png" alt="yapper" width="29" height="34"></a>
+    <a class="logo-link" href="/" aria-label="mighty star home"><img class="ms-symbol" src="assets/brand/mighty-star-symbol.webp" alt="mighty star" width="42" height="42"></a>
 
     <div class="right">
       <div class="status">
@@ -133,8 +128,7 @@
 </header>
 
 <nav class="mobile-nav" id="mobile-nav" aria-label="mobile">
-  <a href="/#features">features</a>
-  <a href="/trust">trust</a>
+  <a href="/">products</a>
   <a href="/changelog">changelog</a>
   <a class="cta" href="/mac">download for mac</a>
 </nav>

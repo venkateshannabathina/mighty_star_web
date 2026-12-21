@@ -1624,3 +1624,10 @@ html:has(.land) { scroll-snap-type: y proximity; scroll-padding-top: 53px; }
   .land-btns { flex-direction: column; align-items: center; }
   .land-tag { left: auto; right: 0; }
 }
+
+/* header: mighty star name on the left, the animated mighty star symbol in the middle */
+.menu-items .nav-brand { font-size: 15px; font-weight: 700; letter-spacing: -.3px; text-decoration: none; }
+.ms-symbol { width: 42px; height: 42px; transition: transform .15s; }
+.logo-link:hover .ms-symbol { transform: scale(1.08); }
+.logo-link:active .ms-symbol { transform: scale(.94); }
+@media (max-width: 1023px) { .ms-symbol { width: 30px; height: 30px; } }
