@@ -1595,30 +1595,31 @@ img.dl-phone-logo { width: 64px; height: 64px; }
    -------------------------------------------------------------------------- */
 
 body:has(.land) { background: var(--bg) var(--dots) 0 0 / 22px 22px; }
-.land { display: flex; flex-direction: column; align-items: center; min-height: calc(100vh - 53px); padding: 72px 24px 0; }
-.land-hero { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 1080px; }
-.land-brand { display: flex; align-items: flex-end; gap: 14px; }
-.land-hand { width: 116px; height: auto; }
-.land-title { display: flex; flex-direction: column; align-items: flex-end; padding-bottom: 6px; }
+html:has(.land) { scroll-snap-type: y proximity; scroll-padding-top: 53px; }
+/* sized from the design skeleton (985px-wide window): on load the video's top edge sits at 78% of
+   the screen height; scrolled to the bottom it fills the screen, 43px under the header with the
+   terms line in the 89px below it. */
+.land { --vh: 100svh; --vw: min(85vw, calc((var(--vh) - 185px) * 1.6)); --vhgt: calc(var(--vw) / 1.6); display: flex; flex-direction: column; align-items: center; }
+.land-hero { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: calc(var(--vh) * .78 - 53px); min-height: 300px; padding: 0 24px; scroll-snap-align: start; }
+.land-brand { display: flex; align-items: flex-end; gap: 1.2vw; }
+.land-hand { width: max(78px, 11vw); height: auto; }
+.land-title { position: relative; padding-bottom: 1.3vw; }
 .land-word { margin: 0; line-height: 0; }
-.land-word svg { width: 230px; height: auto; fill: #000; overflow: visible; }
-.land-tag { margin-top: 2px; font-size: 17px; letter-spacing: -.3px; color: #000c; }
-.land-btns { margin-top: 44px; gap: 20px; }
-.land-btns .btn-col { width: auto; }
+.land-word svg { width: max(150px, 21.8vw); height: auto; fill: #000; overflow: visible; }
+.land-tag { position: absolute; left: 53%; top: 100%; margin-top: -1.1vw; font-size: max(12px, 1.75vw); letter-spacing: -.02em; white-space: nowrap; color: #000; }
+.land-btns { flex-direction: row; align-items: flex-start; margin-top: max(44px, 6.2vw); gap: max(12px, 1.8vw); }
+.land-btns .btn-col { width: max(190px, 17vw); }
+.land-btns .btn { width: 100%; height: max(38px, 3.2vw); font-size: max(15px, 1.3vw); padding: 0 12px 1px; }
+.land-btns .btn .ico { flex: none; width: max(16px, 1.35vw); height: max(16px, 1.35vw); }
 .btn.is-soon { cursor: default; }
 .btn.is-soon:hover { opacity: 1; }
 .btn.is-soon:active { transform: none; }
-.land-video { width: 100%; margin-top: 48px; border-radius: 24px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px #0000001a, 0 24px 60px #0000002e; aspect-ratio: 1312 / 820; }
+.land-video { width: var(--vw); height: var(--vhgt); flex: none; border-radius: max(14px, 2.2vw); overflow: hidden; background: #000; }
 .land-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.land-foot { margin-top: auto; padding: 56px 0 28px; text-align: center; }
+.land-foot { display: flex; align-items: center; justify-content: center; height: 89px; flex: none; scroll-snap-align: end; }
 .land-foot a { font-size: 13px; color: #0008; text-decoration: none; }
 .land-foot a:hover { color: #000; text-decoration: underline; }
 
 @media (max-width: 640px) {
-  .land { padding-top: 48px; }
-  .land-hand { width: 80px; }
-  .land-word svg { width: 160px; }
-  .land-tag { font-size: 14px; }
   .land-btns { flex-direction: column; align-items: center; }
-  .land-video { margin-top: 36px; border-radius: 16px; }
 }
