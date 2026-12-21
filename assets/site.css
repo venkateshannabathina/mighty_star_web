@@ -1537,7 +1537,7 @@ a.footer-link:active { transform: scale(.97); }
 .logo-link:active .hand-logo { transform: scale(.94); }
 @media (prefers-reduced-motion: reduce) { .hand-logo { animation: none; } }
 @media (max-width: 1023px) {
-  .menubar .left { display: flex; }
+  .menubar .left .menu-items > :not(.nav-brand) { display: none; }
   .hand-logo { width: 24px; height: 28px; }
 }
 .hero .subtitle { font-size: 28px; font-weight: 600; letter-spacing: -.9px; width: 640px; }
